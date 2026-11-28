@@ -14,17 +14,22 @@ from stance.data.transliterate import native_to_roman, romanized_to_native
 from stance.evaluation.metrics import evaluate
 from stance.models.calibration import apply_calibration, fit_class_bias, fit_temperature
 from stance.models.sparse import LexiconModel, TfidfModel
-from stance.preprocessing.normalize import Preprocessor, code_mix_ratio, detect_script
+from stance.preprocessing.normalize import (
+    Preprocessor,
+    code_mix_ratio,
+    detect_script,
+    script_ratio,
+    strip_for_dedup
+)
 from stance.utils import LABELS, load_config
 
 
 def test_detect_script():
-    assert detect_script("जलवायु परिवर्तन") == "devanagari"
-    assert detect_script("জলবায়ু পরিবর্তন") == "bengali"
-    assert detect_script("climate change is real") == "latin"
-    assert detect_script("climate change असली है भाई") == "mixed"
-    assert detect_script("😂😂") == "other"
-
+    assert detect_script("पर्यावरण और जलवायु") == "devanagari"
+    assert detect_script("আজ আবহাওয়া কেমন") == "bengali"
+    assert detect_script("global warming is a major crisis") == "latin"
+    assert detect_script("global warming एक गंभीर समस्या है") == "mixed"
+    assert detect_script("👍👍 🔥🔥") == "other"
 
 def test_preprocessor_keeps_negation_and_handles_noise():
     p = Preprocessor()
@@ -100,3 +105,41 @@ def test_metrics_and_calibration():
 def test_config_overrides():
     cfg = load_config("configs/dataset.yaml", ["dataset.dev_share=0.2", "seed=7"])
     assert cfg["dataset"]["dev_share"] == 0.2 and cfg["seed"] == 7 and cfg["claim"]["en"]
+def test_script_ratio():
+    ratios = script_ratio("abcक")
+
+    assert ratios["latin"] == 0.75
+    assert ratios["devanagari"] == 0.25
+    assert ratios["bengali"] == 0.0
+    assert abs(sum(ratios.values()) - 1.0) < 1e-9
+
+
+def test_strip_for_dedup_removes_social_media_noise():
+    text = "Climate!!! @modi https://example.com 🔥 Change"
+
+    result = strip_for_dedup(text)
+
+    assert result == "climate change"
+
+
+def test_strip_for_dedup_handles_empty_input():
+    assert strip_for_dedup("") == ""
+    assert strip_for_dedup(None) == ""
+def test_unicode_nfc_normalization():
+    p = Preprocessor(indic_normalize=False)
+
+    text = "cafe\u0301"
+    result = p(text)
+
+    assert result == "café"
+    assert result == "café".encode("utf-8").decode("utf-8")
+
+
+def test_zero_width_character_removal():
+    p = Preprocessor(indic_normalize=False)
+
+    text = "clima\u200bte change"
+    result = p(text)
+
+    assert result == "climate change"
+    assert "\u200b" not in result
