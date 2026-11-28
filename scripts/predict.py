@@ -138,16 +138,22 @@ def main() -> None:
     ap.add_argument("--device", default="auto")
     ap.add_argument("--batch_size", type=int, default=32)
     ap.add_argument("--hub", default=None, help="Hugging Face repo id to download the final model from")
+    ap.add_argument("--submission", action="store_true",
+                    help="write only <Id column>,label, with the input's Id values and order unchanged")
     args = ap.parse_args()
 
-    df = read_data(args.input)
+    # Read every column as text so IDs such as "007" are not turned into 7; utf-8-sig drops an Excel BOM.
+    df = pd.read_csv(abs_path(args.input), dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df.columns = [c.strip() for c in df.columns]
     if "text" not in df.columns:
-        alias = next((c for c in ("comment", "comments", "Comment", "Text", "sentence") if c in df.columns), None)
+        alias = next((c for c in df.columns if c.lower() in ("text", "comment", "comments", "sentence")), None)
         if alias is None:
             raise SystemExit("input CSV needs a 'text' (or 'comment') column")
         df = df.rename(columns={alias: "text"})
-    if "id" not in df.columns:
-        df["id"] = [f"row_{i}" for i in range(len(df))]
+    id_col = next((c for c in df.columns if c.lower() == "id"), None)
+    if id_col is None:
+        id_col = "id"
+        df[id_col] = [f"row_{i}" for i in range(len(df))]
     df["text"] = df["text"].fillna("").astype(str)
     if "language" not in df.columns or (df["language"] == "").all():
         df["language"] = df["text"].map(guess_language)
@@ -159,11 +165,16 @@ def main() -> None:
         chunk = df.iloc[b : b + args.batch_size]
         probs.append(fm.predict_proba(chunk["text"].tolist(), chunk["language"].tolist()))
     probs = np.vstack(probs) if probs else np.zeros((0, 3))
-    out = pd.DataFrame({"id": df["id"], "text": df["text"], "language": df["language"],
-                        "label": [LABELS[i] for i in probs.argmax(1)]})
-    for i, l in enumerate(LABELS):
-        out[f"p_{l}"] = probs[:, i]
-    out.to_csv(args.output, index=False, encoding="utf-8-sig")  # utf-8-sig: Excel shows Hindi/Bengali correctly
+    labels = [LABELS[i] for i in probs.argmax(1)]
+    if args.submission:
+        out = pd.DataFrame({id_col: df[id_col].values, "label": labels})
+        assert out[id_col].tolist() == df[id_col].tolist() and len(out) == len(df)
+        out.to_csv(args.output, index=False, encoding="utf-8")
+    else:
+        out = pd.DataFrame({id_col: df[id_col], "text": df["text"], "language": df["language"], "label": labels})
+        for i, l in enumerate(LABELS):
+            out[f"p_{l}"] = probs[:, i]
+        out.to_csv(args.output, index=False, encoding="utf-8-sig")  # utf-8-sig: Excel shows Hindi/Bengali correctly
     print(f"wrote {args.output} ({len(out)} rows) with model={args.hub or args.model} type={fm.spec['type']}")
     print(out["label"].value_counts().to_dict())
 

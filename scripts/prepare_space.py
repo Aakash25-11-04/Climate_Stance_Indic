@@ -32,13 +32,22 @@ def main() -> None:
     app = app.replace('repo = os.environ.get("STANCE_MODEL_REPO")', f'repo = os.environ.get("STANCE_MODEL_REPO", "{args.model_repo}")')
     app = app.replace('os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1")', 'os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0")')
     (out / "app.py").write_text(app, encoding="utf-8")
-    shutil.copy(ROOT / "requirements-space.txt", out / "requirements.txt")
+    # Gradio comes from the Space SDK (sdk_version below); scikit-learn is pinned to the version that pickled the models.
+    import gradio
+    import sklearn
+
+    reqs = [l for l in (ROOT / "requirements-space.txt").read_text(encoding="utf-8").splitlines()
+            if l.strip() and not l.startswith(("gradio", "scikit-learn"))]
+    reqs.append(f"scikit-learn=={sklearn.__version__}")
+    (out / "requirements.txt").write_text("".join(r + "\n" for r in reqs), encoding="utf-8")
     (out / "README.md").write_text(f"""---
 title: Indic Climate Stance
 emoji: 🌍
 colorFrom: blue
 colorTo: green
 sdk: gradio
+sdk_version: {gradio.__version__}
+python_version: "3.11"
 app_file: app.py
 pinned: false
 license: mit
