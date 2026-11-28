@@ -65,7 +65,7 @@ print("Local address for this notebook: http://127.0.0.1:7860/")"""),
 
 Set your group id, run the cell and choose `input.csv`. The output keeps every `Id` exactly as in the input, in the
 same order, and downloads as `output_<group_id>.csv`."""),
-    code("""GROUP_ID = "your_group_id"   # <- change this
+    code("""GROUP_ID = "7"
 
 import pandas as pd
 from gradio_client import Client, handle_file
