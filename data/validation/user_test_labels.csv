@@ -1,0 +1,96 @@
+id,text,language,label,source
+T001,"जलवायु परिवर्तन एक गंभीर समस्या है, हमें अभी कदम उठाने होंगे।",hi,Favour,test_text_only
+T002,"ग्लोबल वार्मिंग की वजह से ग्लेशियर तेज़ी से पिघल रहे हैं, यह बहुत चिंताजनक है।",hi,Favour,test_text_only
+T003,"ग्लोबल वार्मिंग सिर्फ एक झूठ है, पैसे कमाने का तरीका।",hi,Against,test_text_only
+T004,"जलवायु परिवर्तन की चिंता बेकार है, मौसम तो हमेशा बदलता रहता है।",hi,Against,test_text_only
+T005,"आज दिल्ली में तापमान 38 डिग्री रहेगा, शाम को हल्की बारिश की संभावना है।",hi,None,test_text_only
+T006,कल मैच कितने बजे शुरू होगा?,hi,None,test_text_only
+T007,सरकार ने नई बिजली नीति की घोषणा की है।,hi,None,test_text_only
+T008,संयुक्त राष्ट्र का जलवायु सम्मेलन अगले महीने दुबई में होगा।,hi,None,test_text_only
+T009,वैज्ञानिकों ने आर्कटिक पर नई शोध रिपोर्ट जारी की है।,hi,None,test_text_only
+T010,"यह कहना गलत है कि जलवायु परिवर्तन कोई समस्या नहीं है, यह बहुत बड़ा खतरा है।",hi,Favour,test_text_only
+T011,जलवायु परिवर्तन कोई गंभीर मुद्दा नहीं है।,hi,Against,test_text_only
+T012,ग्लोबल वार्मिंग को हल्के में नहीं लेना चाहिए।,hi,Favour,test_text_only
+T013,"हाँ हाँ, ग्लोबल वार्मिंग तो बस अफ़वाह है, तभी तो हर साल नदियाँ सूख रही हैं 🙄",hi,Favour,test_text_only
+T014,वाह! फिर से जलवायु संकट पर भाषण। पर्यावरण बचाने वाले खुद हवाई जहाज़ में घूमते हैं।,hi,Against,test_text_only
+T015,"हर साल गर्मी का रिकॉर्ड टूट रहा है, अब भी नहीं जागे तो बहुत देर हो जाएगी।",hi,Favour,test_text_only
+T016,बच्चों को साँस लेने लायक हवा भी नहीं मिलेगी अगर हम नहीं बदले।,hi,Favour,test_text_only
+T017,"सर्दी में तो कड़ाके की ठंड पड़ रही है, कहाँ है गर्मी?",hi,Against,test_text_only
+T018,ये सब पश्चिमी देशों की साज़िश है ताकि भारत का विकास रुक जाए।,hi,Against,test_text_only
+T019,"जलवायु के नाम पर विदेशी फंडिंग का खेल चल रहा है, सब पैसे का चक्कर है।",hi,Against,test_text_only
+T020,सौर ऊर्जा बहुत अच्छी है लेकिन यह नई कर नीति किसानों के साथ अन्याय है।,hi,None,test_text_only
+T021,"पेड़ लगाओ, धरती बचाओ 🌍",hi,Favour,test_text_only
+T022,सब ढोंग है,hi,Against,test_text_only
+T023,🌡️🔥😰 अब तो हद हो गई,hi,Favour,test_text_only
+T024,जलवायू परिवरतन बहुत गम्भीर समसया हे,hi,Favour,test_text_only
+T025,"ग्लोबल वार्मिंग फेक है भाई, सब बकवास हे",hi,Against,test_text_only
+T026,"मैं पिछले बीस साल से इसी शहर में रह रहा हूँ और मैंने देखा है कि गर्मियाँ पहले से कहीं ज़्यादा लंबी और तपती हुई हो गई हैं, बारिश का कोई भरोसा नहीं रहा और तालाब सूखते जा रहे हैं। मुझे लगता है कि जलवायु परिवर्तन अब कोई दूर की बात नहीं रही, यह हमारे दरवाज़े पर आ चुका है और सरकार तथा आम लोगों दोनों को मिलकर काम करना होगा।",hi,Favour,test_text_only
+T027,"लोग हर बात में ग्लोबल वार्मिंग का नाम लेकर डराते हैं। सदियों से मौसम बदलता आया है, कभी बर्फ़ युग था तो कभी गर्मी। ये सब विदेशी फंडिंग वाले एनजीओ का खेल है, मैं तो इसे नहीं मानता।",hi,Against,test_text_only
+T028,"climate change bahut serious problem hai, abhi action lena padega",hi,Favour,test_text_only
+T029,"global warming sab jhooth hai yaar, paise kamane ka tareeka hai",hi,Against,test_text_only
+T030,"aaj mausam bahut accha hai, chai peete hain",hi,None,test_text_only
+T031,global warming koi problem nahi hai,hi,Against,test_text_only
+T032,global warming ko halke me mat lo bhai,hi,Favour,test_text_only
+T033,"itni garmi pehle kabhi nahi padi, dharti ko bachana hoga",hi,Favour,test_text_only
+T034,globl warming fake hai bhai sab bakwas,hi,Against,test_text_only
+T035,"jalvayu parivartan se pani ki kami hori hai, chinta ki baat hai",hi,Favour,test_text_only
+T036,"Honestly climate change ek real threat hai, scientists ki baat suno.",hi,Favour,test_text_only
+T037,Yeh climate change ka drama sirf media ka hype hai.,hi,Against,test_text_only
+T038,New phone ka camera quality kaisa hai?,hi,None,test_text_only
+T039,Weather report ke mutabik kal heavy rain hogi.,hi,None,test_text_only
+T040,"জলবায়ু পরিবর্তন একটি গুরুতর সমস্যা, এখনই ব্যবস্থা নেওয়া দরকার।",bn,Favour,test_text_only
+T041,"বিশ্ব উষ্ণায়নের কারণে সমুদ্রের পানির স্তর বাড়ছে, বাংলাদেশ ঝুঁকিতে আছে।",bn,Favour,test_text_only
+T042,"বিশ্ব উষ্ণায়ন পুরোটাই ভুয়া, পশ্চিমা দেশগুলোর ব্যবসার কৌশল।",bn,Against,test_text_only
+T043,"জলবায়ু পরিবর্তন নিয়ে এত হইচই অকারণ, আবহাওয়া তো সবসময় বদলায়।",bn,Against,test_text_only
+T044,"আজ ঢাকায় সারাদিন মেঘলা আকাশ থাকবে, বিকেলে হালকা বৃষ্টি হতে পারে।",bn,None,test_text_only
+T045,আগামীকাল ম্যাচ কখন শুরু হবে?,bn,None,test_text_only
+T046,সরকার নতুন বাজেট ঘোষণা করেছে।,bn,None,test_text_only
+T047,জাতিসংঘের জলবায়ু সম্মেলন আগামী মাসে দুবাইয়ে অনুষ্ঠিত হবে।,bn,None,test_text_only
+T048,বিজ্ঞানীরা আর্কটিকে নতুন গবেষণা প্রতিবেদন প্রকাশ করেছেন।,bn,None,test_text_only
+T049,"জলবায়ু পরিবর্তন যে সমস্যা না, এই কথা একদম ভুল।",bn,Favour,test_text_only
+T050,জলবায়ু পরিবর্তন কোনো সমস্যাই না।,bn,Against,test_text_only
+T051,বিশ্ব উষ্ণায়নকে হালকাভাবে নেওয়া উচিত নয়।,bn,Favour,test_text_only
+T052,"হ্যাঁ হ্যাঁ, জলবায়ু পরিবর্তন তো গুজব, তাই তো নদীগুলো শুকিয়ে যাচ্ছে 🙄",bn,Favour,test_text_only
+T053,"বাহ, আবার পরিবেশ নিয়ে লেকচার! যারা বলে তারা নিজেরা এসিতে বসে থাকে।",bn,Against,test_text_only
+T054,"প্রতি বছর বন্যা আর ঘূর্ণিঝড় বাড়ছে, এটা আর অবহেলা করার মতো নয়।",bn,Favour,test_text_only
+T055,আমাদের সন্তানরা নিঃশ্বাস নেওয়ার মতো বাতাস পাবে কি না সন্দেহ।,bn,Favour,test_text_only
+T056,"শীতকালে তো দিব্যি ঠান্ডা পড়ছে, কোথায় গরম?",bn,Against,test_text_only
+T057,এটা উন্নয়নশীল দেশগুলোকে আটকে রাখার ষড়যন্ত্র।,bn,Against,test_text_only
+T058,"জলবায়ুর নামে বিদেশি অর্থের খেলা চলছে, সবই টাকার ব্যাপার।",bn,Against,test_text_only
+T059,সৌরশক্তি ভালো কিন্তু নতুন কর নীতি কৃষকদের প্রতি অবিচার।,bn,None,test_text_only
+T060,"গাছ লাগান, পৃথিবী বাঁচান 🌍",bn,Favour,test_text_only
+T061,সব ঢং,bn,Against,test_text_only
+T062,🌡️🔥😰 এবার তো সীমা ছাড়িয়ে গেল,bn,Favour,test_text_only
+T063,"জলবায়ু পরিবর্তন খুব গুরুত্বপূর্ন সমস্যা, চিন্তার বিষয়",bn,Favour,test_text_only
+T064,"বিশ্ব উষ্ণায়ন ফেক, সব বাজে কতা",bn,Against,test_text_only
+T065,"আমি গত বিশ বছর ধরে এই গ্রামে থাকছি এবং দেখেছি যে বর্ষার সময় বদলে গেছে, নদীর পানি লবণাক্ত হয়ে যাচ্ছে আর ফসল নষ্ট হচ্ছে। আমার মনে হয় জলবায়ু পরিবর্তন এখন আর দূরের কথা নয়, এটা আমাদের দোরগোড়ায় এসে গেছে এবং সবাইকে মিলে কাজ করতে হবে।",bn,Favour,test_text_only
+T066,"সবকিছুতেই বিশ্ব উষ্ণায়নের দোহাই দিয়ে ভয় দেখানো হয়। যুগ যুগ ধরে আবহাওয়া বদলায়, কখনো বরফ যুগ ছিল কখনো গরম। এসব বিদেশি অর্থে চলা সংস্থার খেলা, আমি এটা মানি না।",bn,Against,test_text_only
+T067,"climate change khub serious problem, ekhoni kichu korte hobe",bn,Favour,test_text_only
+T068,"global warming shob mithye kotha, taka banano r upay",bn,Against,test_text_only
+T069,aj brishti hobe ki? chhata nebo kina bhabchi,bn,None,test_text_only
+T070,global warming kono somossa na,bn,Against,test_text_only
+T071,global warming ke halka bhabe nio na,bn,Favour,test_text_only
+T072,"ei bochhor jemon grisma age kokhono dekhini, prithibi ke bachate hobe",bn,Favour,test_text_only
+T073,"globl warming fake, sob bakwas",bn,Against,test_text_only
+T074,"Honestly climate change ta ekta real threat, scientist der kotha shona uchit.",bn,Favour,test_text_only
+T075,"Climate change ta shudhu media hype, ar kichu na.",bn,Against,test_text_only
+T076,New phone er camera quality kemon?,bn,None,test_text_only
+T077,Weather report onujayi kal heavy rain hobe.,bn,None,test_text_only
+GW01,Bhai summer me 45 degree ho raha hai aur log bolte hai global warming fake hai 🙄 wake up guys!,hi,Favour,global_warming_comments_only
+GW02,"Amader gram e bonna protibochhor barche, eta global warming er effect chara ar ki? 😔",bn,Favour,global_warming_comments_only
+GW03,"Climate change is real yaar, glaciers pighal rahe hai… ab bhi kuch nahi kiya toh future generation kya karegi?",hi,Favour,global_warming_comments_only
+GW04,"Ekhon theke plastic kom use korun, gach lagan 🌱 global warming thamatei hobe #SaveEarth",bn,Favour,global_warming_comments_only
+GW05,"ग्लोबल वार्मिंग सच है, बारिश का pattern पूरा बदल गया है। Farmers सबसे ज्यादा suffer कर रहे हैं 💔",hi,Favour,global_warming_comments_only
+GW06,"গরম এত বেড়েছে যে AC ছাড়া থাকা যায় না, global warming is no joke bro 🔥",bn,Favour,global_warming_comments_only
+GW07,"Global warming sab propaganda hai bhai, pehle bhi garmi padti thi 😂",hi,Against,global_warming_comments_only
+GW08,"Ei sob climate drama western countries er, nijera pollution kore ar amader lecture dey 🙄",bn,Against,global_warming_comments_only
+GW09,"Weather toh hamesha change hota hai, isme panic karne wali kya baat hai? Totally overhyped topic",hi,Against,global_warming_comments_only
+GW10,"Ekdin thanda ekdin gorom, eta normal natural cycle… global warming bole kichu nei imo 🤷",bn,Against,global_warming_comments_only
+GW11,"सब funding का खेल है, scientists को grant चाहिए इसलिए लोगों को डराते हैं 🤷‍♂️",hi,Against,global_warming_comments_only
+GW12,"এবার শীতে এত ঠান্ডা পড়লো, কোথায় গেল তোমার global warming? 😏",bn,Against,global_warming_comments_only
+GW13,"Global warming pe dono side ke arguments sune hai, honestly abhi tak confused hu 🤔",hi,None,global_warming_comments_only
+GW14,"Keu bolche real, keu bolche fake… kon ta thik ke jane, dekhi ki hoy",bn,None,global_warming_comments_only
+GW15,Anyone got a good documentary on climate change? Dono side ka dekhna hai,hi,None,global_warming_comments_only
+GW16,"Aaj ka temperature 38 degree hai. Just sharing, koi opinion nahi 😅",hi,None,global_warming_comments_only
+GW17,"ग्लोबल वार्मिंग पर कल school में debate है, कोई points दो please 🙏",hi,None,global_warming_comments_only
+GW18,"আজকে college এ climate change নিয়ে একটা seminar ছিল, বেশ interesting discussion হলো",bn,None,global_warming_comments_only

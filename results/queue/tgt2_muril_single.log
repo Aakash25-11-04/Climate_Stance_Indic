@@ -1,0 +1,37 @@
+train 23272 dev 1402 gold 306 challenge ['mft', 'invariance', 'directional']
+
+=== muril_single_weighted_ce_tgt2_s42 ===
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at google/muril-base-cased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[train] epoch 1 step 200/1455 loss 1.0894 0.8 min
+[train] epoch 1 step 400/1455 loss 1.0681 1.6 min
+[train] epoch 1 step 600/1455 loss 1.0480 2.4 min
+[train] epoch 1 step 800/1455 loss 1.0180 3.3 min
+[train] epoch 1 step 1000/1455 loss 0.9855 4.1 min
+[train] epoch 1 step 1200/1455 loss 0.9482 4.9 min
+[train] epoch 1 step 1400/1455 loss 0.9157 5.7 min
+[train] muril_single epoch 1: epoch=1 train_loss=0.9059 minutes=5.9323 dev_macro_f1=0.6332 dev_accuracy=0.7104
+[train] epoch 2 step 200/1455 loss 0.6153 6.8 min
+[train] epoch 2 step 400/1455 loss 0.5931 7.6 min
+[train] epoch 2 step 600/1455 loss 0.5813 8.4 min
+[train] epoch 2 step 800/1455 loss 0.5730 9.2 min
+[train] epoch 2 step 1000/1455 loss 0.5587 10.0 min
+[train] epoch 2 step 1200/1455 loss 0.5514 10.9 min
+[train] epoch 2 step 1400/1455 loss 0.5449 11.7 min
+[train] muril_single epoch 2: epoch=2 train_loss=0.5443 minutes=11.9006 dev_macro_f1=0.6627 dev_accuracy=0.7083
+[train] epoch 3 step 200/1455 loss 0.4034 12.8 min
+[train] epoch 3 step 400/1455 loss 0.4106 13.6 min
+[train] epoch 3 step 600/1455 loss 0.4078 14.4 min
+[train] epoch 3 step 800/1455 loss 0.4025 15.2 min
+[train] epoch 3 step 1000/1455 loss 0.3930 16.0 min
+[train] epoch 3 step 1200/1455 loss 0.3864 16.8 min
+[train] epoch 3 step 1400/1455 loss 0.3869 17.6 min
+[train] muril_single epoch 3: epoch=3 train_loss=0.3847 minutes=17.8697 dev_macro_f1=0.6634 dev_accuracy=0.7090
+dev macro F1 0.6634 | gold macro F1 0.7829 | challenge fail 0.230 | 18.1 min
+macro F1 0.7829  acc 0.7876  n=306
+  Favour   P 0.955 R 0.582 F1 0.723 (n=110)
+  Against  P 0.792 R 0.913 F1 0.848 (n=104)
+  None     P 0.689 R 0.891 F1 0.777 (n=92)
+  [bn] macro F1 0.7667 acc 0.7712 n=153
+  [hi] macro F1 0.7995 acc 0.8039 n=153
+saved -> C:\Users\aakas\Desktop\HTTP\models\muril_single_tgt2

@@ -1,0 +1,4 @@
+tgt2_muril_focal | .venv\Scripts\python.exe -u scripts\train.py --config configs\transformer_muril_pair.yaml --set data.train=data/processed/train_plus_targeted.csv run_tag=tgt2 model.loss=focal out.model_dir=models/muril_pair_claim-auto_focal_tgt2
+tgt2_xlmr | .venv\Scripts\python.exe -u scripts\train.py --config configs\transformer_muril_pair.yaml --set data.train=data/processed/train_plus_targeted.csv run_tag=tgt2 model.name=xlmr out.model_dir=models/xlmr_pair_claim-auto_tgt2
+tgt2_muril_en | .venv\Scripts\python.exe -u scripts\train.py --config configs\transformer_muril_pair.yaml --set data.train=data/processed/train_plus_targeted.csv run_tag=tgt2 model.claim_lang=en out.model_dir=models/muril_pair_claim-en_tgt2
+tgt2_muril_single | .venv\Scripts\python.exe -u scripts\train.py --config configs\transformer_muril_pair.yaml --set data.train=data/processed/train_plus_targeted.csv run_tag=tgt2 model.formulation=single out.model_dir=models/muril_single_tgt2

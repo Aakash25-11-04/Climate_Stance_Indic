@@ -1,0 +1,37 @@
+train 23272 dev 1402 gold 306 challenge ['mft', 'invariance', 'directional']
+
+=== xlmr_pair_claim-auto_weighted_ce_tgt2_s42 ===
+Some weights of XLMRobertaForSequenceClassification were not initialized from the model checkpoint at FacebookAI/xlm-roberta-base and are newly initialized: ['classifier.dense.bias', 'classifier.dense.weight', 'classifier.out_proj.bias', 'classifier.out_proj.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[train] epoch 1 step 200/1455 loss 1.0593 0.8 min
+[train] epoch 1 step 400/1455 loss 1.0310 1.6 min
+[train] epoch 1 step 600/1455 loss 0.9884 2.5 min
+[train] epoch 1 step 800/1455 loss 0.9420 3.3 min
+[train] epoch 1 step 1000/1455 loss 0.8991 4.1 min
+[train] epoch 1 step 1200/1455 loss 0.8608 4.9 min
+[train] epoch 1 step 1400/1455 loss 0.8323 5.7 min
+[train] xlmr_pair_claim-auto epoch 1: epoch=1 train_loss=0.8247 minutes=5.9649 dev_macro_f1=0.6449 dev_accuracy=0.7161
+[train] epoch 2 step 200/1455 loss 0.5633 6.9 min
+[train] epoch 2 step 400/1455 loss 0.5505 7.8 min
+[train] epoch 2 step 600/1455 loss 0.5491 8.9 min
+[train] epoch 2 step 800/1455 loss 0.5476 9.9 min
+[train] epoch 2 step 1000/1455 loss 0.5373 11.0 min
+[train] epoch 2 step 1200/1455 loss 0.5334 12.0 min
+[train] epoch 2 step 1400/1455 loss 0.5311 13.0 min
+[train] xlmr_pair_claim-auto epoch 2: epoch=2 train_loss=0.5306 minutes=13.3055 dev_macro_f1=0.6607 dev_accuracy=0.7076
+[train] epoch 3 step 200/1455 loss 0.3956 14.4 min
+[train] epoch 3 step 400/1455 loss 0.4103 15.2 min
+[train] epoch 3 step 600/1455 loss 0.4112 16.0 min
+[train] epoch 3 step 800/1455 loss 0.4043 16.9 min
+[train] epoch 3 step 1000/1455 loss 0.3986 17.7 min
+[train] epoch 3 step 1200/1455 loss 0.3930 18.5 min
+[train] epoch 3 step 1400/1455 loss 0.3901 19.3 min
+[train] xlmr_pair_claim-auto epoch 3: epoch=3 train_loss=0.3893 minutes=19.5426 dev_macro_f1=0.6602 dev_accuracy=0.7147
+dev macro F1 0.6607 | gold macro F1 0.8302 | challenge fail 0.195 | 19.8 min
+macro F1 0.8302  acc 0.8301  n=306
+  Favour   P 0.842 R 0.773 F1 0.806 (n=110)
+  Against  P 0.780 R 0.923 F1 0.846 (n=104)
+  None     P 0.890 R 0.793 F1 0.839 (n=92)
+  [bn] macro F1 0.7913 acc 0.7908 n=153
+  [hi] macro F1 0.8692 acc 0.8693 n=153
+saved -> C:\Users\aakas\Desktop\HTTP\models\xlmr_pair_claim-auto_tgt2

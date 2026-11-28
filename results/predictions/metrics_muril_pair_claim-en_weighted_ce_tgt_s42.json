@@ -1,0 +1,417 @@
+{
+  "run": "muril_pair_claim-en_weighted_ce_tgt_s42",
+  "config": {
+    "seed": 42,
+    "claim": {
+      "en": "Climate change and global warming is a serious concern.",
+      "hi": "जलवायु परिवर्तन और ग्लोबल वार्मिंग एक गंभीर चिंता का विषय है।",
+      "bn": "জলবায়ু পরিবর্তন এবং বৈশ্বিক উষ্ণায়ন একটি গুরুতর উদ্বেগের বিষয়।"
+    },
+    "labels": [
+      "Favour",
+      "Against",
+      "None"
+    ],
+    "languages": [
+      "hi",
+      "bn"
+    ],
+    "paths": {
+      "raw": "data/raw",
+      "processed": "data/processed",
+      "gold": "data/gold",
+      "challenge": "data/challenge",
+      "official": "data/official",
+      "cache": "data/cache",
+      "results": "results",
+      "models": "models",
+      "figures": "results/figures",
+      "experiments_csv": "results/experiments.csv"
+    },
+    "device": "auto",
+    "hf_cache_dir": null,
+    "data": {
+      "train": "data/processed/train_plus_targeted.csv",
+      "dev": "data/processed/dev.csv",
+      "gold": "data/gold/test_handcrafted.csv",
+      "challenge_dir": "data/challenge",
+      "max_train_rows": null,
+      "exclude_source_types": []
+    },
+    "model": {
+      "name": "muril",
+      "formulation": "pair",
+      "claim_lang": "en",
+      "max_length": 128,
+      "batch_size": 16,
+      "grad_accum": 1,
+      "lr": 2e-05,
+      "epochs": 3,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01,
+      "loss": "weighted_ce",
+      "focal_gamma": 2.0,
+      "class_weight_power": 0.5,
+      "patience": 2,
+      "fp16": true,
+      "freeze_embeddings": true,
+      "max_train_minutes": 170
+    },
+    "seeds": [
+      42
+    ],
+    "out": {
+      "model_dir": "models/muril_pair_claim-en_tgt",
+      "predictions_dir": "results/predictions",
+      "save_model": true
+    },
+    "run_tag": "tgt",
+    "preprocessing": {
+      "unicode_nfc": true,
+      "indic_normalize": true,
+      "remove_zero_width": true,
+      "lowercase_latin": true,
+      "url_token": "URL",
+      "mention_token": "@user",
+      "keep_hashtag_text": true,
+      "number_token": null,
+      "emoji_mode": "keep",
+      "reduce_elongation": true,
+      "reduce_punct_repeat": true,
+      "transliterate_romanized": false
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.9423498818690735,
+      "minutes": 6.304295496145884,
+      "dev_macro_f1": 0.5888785431296535,
+      "dev_accuracy": 0.6626248216833096
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6413791085318133,
+      "minutes": 12.427387809753418,
+      "dev_macro_f1": 0.6507286922196345,
+      "dev_accuracy": 0.7125534950071327
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.4788110322370345,
+      "minutes": 18.29439753293991,
+      "dev_macro_f1": 0.6598753887222302,
+      "dev_accuracy": 0.7146932952924394
+    }
+  ],
+  "dev": {
+    "macro_f1": 0.6598753887222302,
+    "accuracy": 0.7146932952924394,
+    "n": 1402,
+    "per_class": {
+      "Favour": {
+        "precision": 0.8240109140518418,
+        "recall": 0.7321212121212122,
+        "f1": 0.7753530166880617,
+        "support": 825
+      },
+      "Against": {
+        "precision": 0.47305389221556887,
+        "recall": 0.6076923076923076,
+        "f1": 0.531986531986532,
+        "support": 130
+      },
+      "None": {
+        "precision": 0.6354581673306773,
+        "recall": 0.7136465324384788,
+        "f1": 0.672286617492097,
+        "support": 447
+      }
+    },
+    "confusion_matrix": [
+      [
+        604,
+        58,
+        163
+      ],
+      [
+        31,
+        79,
+        20
+      ],
+      [
+        98,
+        30,
+        319
+      ]
+    ],
+    "confusion_labels": [
+      "Favour",
+      "Against",
+      "None"
+    ],
+    "per_language": {
+      "bn": {
+        "macro_f1": 0.6714024275446583,
+        "accuracy": 0.7260869565217392,
+        "n": 690
+      },
+      "hi": {
+        "macro_f1": 0.6486831935160264,
+        "accuracy": 0.7036516853932584,
+        "n": 712
+      }
+    }
+  },
+  "gold": {
+    "macro_f1": 0.7921527966810836,
+    "accuracy": 0.7941176470588235,
+    "n": 306,
+    "per_class": {
+      "Favour": {
+        "precision": 0.8658536585365854,
+        "recall": 0.6454545454545455,
+        "f1": 0.7395833333333334,
+        "support": 110
+      },
+      "Against": {
+        "precision": 0.8272727272727273,
+        "recall": 0.875,
+        "f1": 0.8504672897196262,
+        "support": 104
+      },
+      "None": {
+        "precision": 0.7105263157894737,
+        "recall": 0.8804347826086957,
+        "f1": 0.7864077669902912,
+        "support": 92
+      }
+    },
+    "confusion_matrix": [
+      [
+        71,
+        14,
+        25
+      ],
+      [
+        5,
+        91,
+        8
+      ],
+      [
+        6,
+        5,
+        81
+      ]
+    ],
+    "confusion_labels": [
+      "Favour",
+      "Against",
+      "None"
+    ],
+    "per_language": {
+      "bn": {
+        "macro_f1": 0.8087640349005337,
+        "accuracy": 0.8104575163398693,
+        "n": 153
+      },
+      "hi": {
+        "macro_f1": 0.7748525220388413,
+        "accuracy": 0.7777777777777778,
+        "n": 153
+      }
+    }
+  },
+  "gold_by_category": {
+    "codemixed": {
+      "macro_f1": 0.7238095238095239,
+      "accuracy": 0.7272727272727273,
+      "n": 22
+    },
+    "conspiracy": {
+      "macro_f1": 0.29333333333333333,
+      "accuracy": 0.7857142857142857,
+      "n": 14
+    },
+    "different_target": {
+      "macro_f1": 0.36507936507936506,
+      "accuracy": 0.5,
+      "n": 16
+    },
+    "emoji": {
+      "macro_f1": 0.8857142857142857,
+      "accuracy": 0.875,
+      "n": 16
+    },
+    "explicit": {
+      "macro_f1": 0.49100529100529106,
+      "accuracy": 0.6521739130434783,
+      "n": 46
+    },
+    "implicit": {
+      "macro_f1": 0.6119929453262786,
+      "accuracy": 0.6666666666666666,
+      "n": 30
+    },
+    "long": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "n": 8
+    },
+    "negation": {
+      "macro_f1": 0.8834224598930481,
+      "accuracy": 0.9090909090909091,
+      "n": 22
+    },
+    "neutral_topic": {
+      "macro_f1": 0.3157894736842105,
+      "accuracy": 0.9,
+      "n": 30
+    },
+    "offtopic": {
+      "macro_f1": 0.3333333333333333,
+      "accuracy": 1.0,
+      "n": 16
+    },
+    "romanized": {
+      "macro_f1": 0.8065217391304348,
+      "accuracy": 0.8125,
+      "n": 32
+    },
+    "sarcasm": {
+      "macro_f1": 0.8267770876466528,
+      "accuracy": 0.9,
+      "n": 20
+    },
+    "short": {
+      "macro_f1": 0.7380952380952381,
+      "accuracy": 0.7777777777777778,
+      "n": 18
+    },
+    "typos": {
+      "macro_f1": 0.9440559440559441,
+      "accuracy": 0.9375,
+      "n": 16
+    }
+  },
+  "challenge": {
+    "overall_fail_rate": 0.22047970479704798,
+    "n_tests": 1084,
+    "per_category": {
+      "codemixed": {
+        "fail_rate": 0.2,
+        "n": 60
+      },
+      "conspiracy": {
+        "fail_rate": 0.35,
+        "n": 60
+      },
+      "different_target": {
+        "fail_rate": 0.15,
+        "n": 60
+      },
+      "dir_negation": {
+        "fail_rate": 0.5625,
+        "n": 64
+      },
+      "emoji": {
+        "fail_rate": 0.18333333333333332,
+        "n": 60
+      },
+      "implicit": {
+        "fail_rate": 0.5666666666666667,
+        "n": 60
+      },
+      "inv_elongation": {
+        "fail_rate": 0.26666666666666666,
+        "n": 30
+      },
+      "inv_emoji_append": {
+        "fail_rate": 0.16666666666666666,
+        "n": 30
+      },
+      "inv_mention_prepend": {
+        "fail_rate": 0.06666666666666667,
+        "n": 30
+      },
+      "inv_punct_strip": {
+        "fail_rate": 0.03333333333333333,
+        "n": 30
+      },
+      "inv_roman_span": {
+        "fail_rate": 0.06666666666666667,
+        "n": 30
+      },
+      "inv_typo": {
+        "fail_rate": 0.23333333333333334,
+        "n": 30
+      },
+      "inv_url_append": {
+        "fail_rate": 0.16666666666666666,
+        "n": 30
+      },
+      "inv_whitespace": {
+        "fail_rate": 0.0,
+        "n": 30
+      },
+      "long": {
+        "fail_rate": 0.03333333333333333,
+        "n": 60
+      },
+      "negation": {
+        "fail_rate": 0.21666666666666667,
+        "n": 60
+      },
+      "neutral_topic": {
+        "fail_rate": 0.0,
+        "n": 60
+      },
+      "offtopic": {
+        "fail_rate": 0.016666666666666666,
+        "n": 60
+      },
+      "romanized": {
+        "fail_rate": 0.23333333333333334,
+        "n": 60
+      },
+      "sarcasm": {
+        "fail_rate": 0.55,
+        "n": 60
+      },
+      "short": {
+        "fail_rate": 0.3333333333333333,
+        "n": 60
+      },
+      "typos": {
+        "fail_rate": 0.05,
+        "n": 60
+      }
+    },
+    "per_type": {
+      "directional": {
+        "fail_rate": 0.5625,
+        "n": 64
+      },
+      "invariance": {
+        "fail_rate": 0.125,
+        "n": 240
+      },
+      "mft": {
+        "fail_rate": 0.22179487179487178,
+        "n": 780
+      }
+    },
+    "per_language": {
+      "bn": {
+        "fail_rate": 0.23062730627306274,
+        "n": 542
+      },
+      "hi": {
+        "fail_rate": 0.21033210332103322,
+        "n": 542
+      }
+    }
+  },
+  "train_seconds": 1112.8879301548004,
+  "params_m": 237.558531
+}

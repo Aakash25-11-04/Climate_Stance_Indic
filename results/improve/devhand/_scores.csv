@@ -1,0 +1,5 @@
+model,macro_f1,f1_Favour,f1_Against,f1_None
+muril_pair_claim-en_tgt2,0.8775,0.878,0.857,0.897
+muril_pair_claim-auto_focal_tgt2,0.8555,0.831,0.9,0.835
+muril_single_tgt2,0.8334,0.817,0.844,0.84
+xlmr_pair_claim-auto_tgt2,0.8076,0.786,0.825,0.812

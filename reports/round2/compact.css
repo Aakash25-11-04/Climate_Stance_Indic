@@ -1,0 +1,15 @@
+@page { size: A4; margin: 11mm 13mm 11mm 13mm; }
+html { font-size: 9.6pt; }
+body { font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color:#1f1f1e; line-height:1.36; margin:0; max-width:none; background:#fff; }
+header#title-block-header { border-bottom: 2px solid #2a78d6; margin-bottom: 5pt; padding-bottom: 3pt; }
+h1.title { font-size: 14pt; margin: 0; }
+p.subtitle { font-size: 9pt; color:#5f5e58; margin: 1pt 0 0; }
+p.author, p.date { display:inline; font-size: 8pt; color:#5f5e58; margin:0 8pt 0 0; }
+h2 { font-size: 10.5pt; color:#2a78d6; margin: 7pt 0 2pt; border-bottom: 1px solid #dcdbd4; padding-bottom: 1pt; page-break-after: avoid; }
+p { margin: 2pt 0; }
+ul, ol { margin: 2pt 0; padding-left: 14pt; }
+li { margin: 0.5pt 0; }
+table { border-collapse: collapse; width: 100%; margin: 3pt 0; font-size: 8.8pt; }
+th { background:#f3f6fb; text-align:left; font-weight:600; }
+th, td { border: 1px solid #dcdbd4; padding: 1.5pt 4pt; vertical-align: top; }
+code { font-family: Consolas, monospace; font-size: 7.8pt; }

@@ -2,6 +2,9 @@
   "type": "ensemble",
   "path": "models/final",
   "calibration": null,
-  "candidate": "avg_all",
-  "selection_score": 0.6615150813670299
+  "candidate": "v2_targeted_11",
+  "version": "v2",
+  "selected_on": "data/validation/dev_handcrafted.csv (macro F1 0.918)",
+  "gold_macro_f1": 0.8808,
+  "challenge_fail_rate": 0.171
 }

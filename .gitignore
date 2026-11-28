@@ -11,8 +11,12 @@ __pycache__/
 /models/*
 !/models/final/
 !/models/efficient/
+!/models/final_v1/
 /models/final/*
 /models/efficient/*
+/models/final_v1/*
+!/models/final_v1/MODEL.json
+!/models/final_v1/ensemble.json
 !/models/final/MODEL.json
 !/models/final/ensemble.json
 !/models/efficient/MODEL.json

@@ -74,7 +74,8 @@ def main() -> None:
         plan.append((ROOT / spec["path"], Path(spec["path"]).name))
     plan.append((spec_path, "MODEL.json"))
     for src, dst in ((ROOT / "models" / "MODEL_CARD.md", "README.md"), (ROOT / "results" / "final.json", "results_final.json"),
-                     (ROOT / "results" / "tables.md", "results_tables.md")):
+                     (ROOT / "results" / "tables.md", "results_tables.md"),
+                     (ROOT / "results" / "improve" / "final_test.json", "results_v2_final_test.json")):
         if src.exists():
             plan.append((src, dst))
     total = sum(p.stat().st_size for p, _ in plan) / 1e6

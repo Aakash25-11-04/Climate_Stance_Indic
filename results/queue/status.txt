@@ -75,3 +75,22 @@
 2026-11-12 06:02:11 START report_r3
 2026-11-12 06:02:12 DONE report_r3 rc=0 0.0min
 2026-11-12 06:02:12 QUEUE FINISHED
+2026-11-13 08:07:18 START tgt_muril_en
+2026-11-13 08:15:26 START tgt_muril_en
+2026-11-13 08:34:08 DONE tgt_muril_en rc=0 18.7min
+2026-11-13 08:34:08 START tgt_muril_single
+2026-11-13 08:52:04 DONE tgt_muril_single rc=0 17.9min
+2026-11-13 08:52:04 START tgt_muril_focal
+2026-11-13 09:11:10 DONE tgt_muril_focal rc=0 19.1min
+2026-11-13 09:11:10 START tgt_xlmr
+2026-11-13 09:42:21 DONE tgt_xlmr rc=0 31.2min
+2026-11-13 09:42:21 QUEUE FINISHED
+2026-11-13 09:47:55 START tgt2_muril_focal
+2026-11-13 10:08:56 DONE tgt2_muril_focal rc=0 21.0min
+2026-11-13 10:08:56 START tgt2_xlmr
+2026-11-13 10:28:59 DONE tgt2_xlmr rc=0 20.0min
+2026-11-13 10:28:59 START tgt2_muril_en
+2026-11-13 10:47:21 DONE tgt2_muril_en rc=0 18.4min
+2026-11-13 10:47:21 START tgt2_muril_single
+2026-11-13 11:05:38 DONE tgt2_muril_single rc=0 18.3min
+2026-11-13 11:05:38 QUEUE FINISHED

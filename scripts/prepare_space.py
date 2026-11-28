@@ -30,8 +30,7 @@ def main() -> None:
     shutil.copy(ROOT / "scripts" / "predict.py", out / "scripts" / "predict.py")
     app = (ROOT / "app.py").read_text(encoding="utf-8")
     app = app.replace('repo = os.environ.get("STANCE_MODEL_REPO")', f'repo = os.environ.get("STANCE_MODEL_REPO", "{args.model_repo}")')
-    app = app.replace('demo.launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"), share=False)',
-                      'demo.launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0"), share=False)')
+    app = app.replace('os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1")', 'os.environ.get("GRADIO_SERVER_NAME", "0.0.0.0")')
     (out / "app.py").write_text(app, encoding="utf-8")
     shutil.copy(ROOT / "requirements-space.txt", out / "requirements.txt")
     (out / "README.md").write_text(f"""---

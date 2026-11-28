@@ -1,24 +1,59 @@
 {
   "members": [
     {
-      "name": "muril_pair_claim-en_weighted_ce",
+      "name": "muril_pair_claim-en_tgt",
       "type": "transformer",
       "path": "."
     },
     {
-      "name": "muril_pair_claim-auto_focal",
+      "name": "muril_single_tgt",
       "type": "transformer",
-      "path": "ensemble/muril_pair_claim-auto_focal"
+      "path": "ensemble/muril_single_tgt"
     },
     {
-      "name": "tfidf_cnb",
-      "type": "pickle",
-      "path": "ensemble/tfidf_cnb.pkl"
+      "name": "muril_pair_claim-auto_focal_tgt",
+      "type": "transformer",
+      "path": "ensemble/muril_pair_claim-auto_focal_tgt"
     },
     {
-      "name": "emb_bgem3_lr",
+      "name": "xlmr_pair_claim-auto_tgt",
+      "type": "transformer",
+      "path": "ensemble/xlmr_pair_claim-auto_tgt"
+    },
+    {
+      "name": "muril_pair_claim-en_tgt2",
+      "type": "transformer",
+      "path": "ensemble/muril_pair_claim-en_tgt2"
+    },
+    {
+      "name": "muril_single_tgt2",
+      "type": "transformer",
+      "path": "ensemble/muril_single_tgt2"
+    },
+    {
+      "name": "muril_pair_claim-auto_focal_tgt2",
+      "type": "transformer",
+      "path": "ensemble/muril_pair_claim-auto_focal_tgt2"
+    },
+    {
+      "name": "xlmr_pair_claim-auto_tgt2",
+      "type": "transformer",
+      "path": "ensemble/xlmr_pair_claim-auto_tgt2"
+    },
+    {
+      "name": "tfidf_cnb_tgt",
       "type": "pickle",
-      "path": "ensemble/emb_bgem3_lr.pkl"
+      "path": "ensemble/tfidf_cnb_tgt.pkl"
+    },
+    {
+      "name": "emb_bgem3_lr_tgt",
+      "type": "pickle",
+      "path": "ensemble/emb_bgem3_lr_tgt.pkl"
+    },
+    {
+      "name": "tfidf_lr_tgt",
+      "type": "pickle",
+      "path": "ensemble/tfidf_lr_tgt.pkl"
     }
   ],
   "method": "average"

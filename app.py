@@ -72,6 +72,9 @@ def classify(text: str, language: str, explain: str):
     pred = LABELS[int(probs.argmax())]
     probs_d = {l: float(p) for l, p in zip(LABELS, probs)}
     html_out = ""
+    if explain == "None":
+        info = f"language: **{lang}** &nbsp;|&nbsp; model type: **{MODEL_TYPE}** &nbsp;|&nbsp; prediction: **{pred}**"
+        return probs_d, html_out, info
     try:
         from stance.explainability import integrated_gradients, lime_explanation, render_html
 
@@ -87,22 +90,60 @@ def classify(text: str, language: str, explain: str):
     return probs_d, html_out, info
 
 
+def classify_csv(file, batch_size: int = 32):
+    """Batch prediction: CSV with an Id (or id) column and a text column -> CSV with Id,label in the same order."""
+    import tempfile
+
+    import pandas as pd
+
+    from predict import guess_language
+
+    if file is None:
+        raise gr.Error("Upload a CSV file first.")
+    path = file if isinstance(file, str) else file.name
+    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    id_col = next((c for c in df.columns if c.strip().lower() == "id"), None)
+    text_col = next((c for c in df.columns if c.strip().lower() in ("text", "comment", "comments", "sentence")), None)
+    if id_col is None or text_col is None:
+        raise gr.Error(f"The CSV needs an Id column and a text column; found {list(df.columns)}")
+    texts = [t if t.strip() else "." for t in df[text_col].tolist()]
+    langs = [guess_language(t) for t in texts]
+    labels = []
+    for b in range(0, len(texts), batch_size):
+        p = np.asarray(MODEL.predict_proba(texts[b:b + batch_size], langs[b:b + batch_size]))
+        labels += [LABELS[i] for i in p.argmax(1)]
+    out = pd.DataFrame({id_col: df[id_col], "label": labels})
+    stem = Path(path).stem
+    dest = Path(tempfile.mkdtemp()) / f"predictions_{stem}.csv"
+    out.to_csv(dest, index=False, encoding="utf-8")
+    return str(dest), out.head(20)
+
+
 with gr.Blocks(title="Indic Climate Stance") as demo:
     gr.Markdown(f"## Indic Climate Stance Detection\nStance of a Hindi / Bengali (native, Romanized or code-mixed) comment toward the claim: **\"{CLAIM}\"**")
-    with gr.Row():
+    with gr.Tab("Single comment"):
+      with gr.Row():
         with gr.Column(scale=3):
             txt = gr.Textbox(label="Comment", lines=4, placeholder="जलवायु परिवर्तन ... / জলবায়ু পরিবর্তন ... / climate change ...")
             with gr.Row():
                 lang = gr.Radio(["auto", "hi", "bn"], value="auto", label="Language")
-                expl = gr.Radio(["Integrated Gradients", "LIME"], value="Integrated Gradients", label="Explanation")
+                expl = gr.Radio(["None", "Integrated Gradients", "LIME"], value="None", label="Explanation (slow on CPU)")
             btn = gr.Button("Classify", variant="primary")
         with gr.Column(scale=2):
             out_label = gr.Label(label="Stance probabilities", num_top_classes=3)
             info = gr.Markdown()
-    out_html = gr.HTML(label="Influential tokens")
-    gr.Examples(EXAMPLES, inputs=[txt])
-    btn.click(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info])
-    txt.submit(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info])
+      out_html = gr.HTML(label="Influential tokens")
+      gr.Examples(EXAMPLES, inputs=[txt])
+      btn.click(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name="classify")
+      txt.submit(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name=False)
+    with gr.Tab("CSV file (batch)"):
+        gr.Markdown("Upload a CSV with an **Id** column and a **text** column. You get back a CSV with **Id,label** "
+                    "in the same order as the input.")
+        csv_in = gr.File(label="Input CSV", file_types=[".csv"])
+        csv_btn = gr.Button("Predict all rows", variant="primary")
+        csv_out = gr.File(label="Predictions (Id,label)")
+        csv_preview = gr.Dataframe(label="First 20 predictions")
+        csv_btn.click(classify_csv, inputs=[csv_in], outputs=[csv_out, csv_preview], api_name="classify_csv")
     gr.Markdown("Labels: **Favour** = agrees the claim / supports action; **Against** = denies or minimises; "
                 "**None** = neutral, unrelated or no clear stance. See the model card for limitations.")
 

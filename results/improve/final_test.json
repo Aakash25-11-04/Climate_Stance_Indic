@@ -1,0 +1,194 @@
+{
+  "current_final": {
+    "members": [
+      "muril_pair_claim-en_weighted_ce",
+      "muril_pair_claim-auto_focal",
+      "tfidf_cnb",
+      "emb_bgem3_lr"
+    ],
+    "gold_macro_f1": 0.7662198784150004,
+    "gold_accuracy": 0.7712418300653595,
+    "gold_hi": 0.8004687072347414,
+    "gold_bn": 0.7319988879621908,
+    "gold_per_class": {
+      "Favour": {
+        "precision": 0.84,
+        "recall": 0.5727272727272728,
+        "f1": 0.6810810810810811,
+        "support": 110
+      },
+      "Against": {
+        "precision": 0.7966101694915254,
+        "recall": 0.9038461538461539,
+        "f1": 0.8468468468468469,
+        "support": 104
+      },
+      "None": {
+        "precision": 0.6991150442477876,
+        "recall": 0.8586956521739131,
+        "f1": 0.7707317073170732,
+        "support": 92
+      }
+    },
+    "confusion": [
+      [
+        63,
+        21,
+        26
+      ],
+      [
+        2,
+        94,
+        8
+      ],
+      [
+        10,
+        3,
+        79
+      ]
+    ],
+    "challenge_fail": 0.20940959409594095,
+    "challenge_per_category": {
+      "codemixed": 0.2,
+      "conspiracy": 0.3333333333333333,
+      "different_target": 0.31666666666666665,
+      "dir_negation": 0.3125,
+      "emoji": 0.26666666666666666,
+      "implicit": 0.5666666666666667,
+      "inv_elongation": 0.06666666666666667,
+      "inv_emoji_append": 0.03333333333333333,
+      "inv_mention_prepend": 0.0,
+      "inv_punct_strip": 0.03333333333333333,
+      "inv_roman_span": 0.16666666666666666,
+      "inv_typo": 0.16666666666666666,
+      "inv_url_append": 0.1,
+      "inv_whitespace": 0.0,
+      "long": 0.0,
+      "negation": 0.2,
+      "neutral_topic": 0.13333333333333333,
+      "offtopic": 0.0,
+      "romanized": 0.3,
+      "sarcasm": 0.4,
+      "short": 0.2833333333333333,
+      "typos": 0.16666666666666666
+    },
+    "gold_acc_by_category": {
+      "codemixed": 0.9090909090909091,
+      "conspiracy": 0.9285714285714286,
+      "different_target": 0.6875,
+      "emoji": 0.8125,
+      "explicit": 0.8695652173913043,
+      "implicit": 0.43333333333333335,
+      "long": 0.875,
+      "negation": 0.6818181818181818,
+      "neutral_topic": 0.7666666666666667,
+      "offtopic": 1.0,
+      "romanized": 0.71875,
+      "sarcasm": 0.7,
+      "short": 0.8333333333333334,
+      "typos": 0.8125
+    }
+  },
+  "improved": {
+    "members": [
+      "muril_pair_claim-en_tgt",
+      "muril_single_tgt",
+      "muril_pair_claim-auto_focal_tgt",
+      "xlmr_pair_claim-auto_tgt",
+      "muril_pair_claim-en_tgt2",
+      "muril_single_tgt2",
+      "muril_pair_claim-auto_focal_tgt2",
+      "xlmr_pair_claim-auto_tgt2",
+      "tfidf_cnb_tgt",
+      "emb_bgem3_lr_tgt",
+      "tfidf_lr_tgt"
+    ],
+    "gold_macro_f1": 0.8807520922718365,
+    "gold_accuracy": 0.8823529411764706,
+    "gold_hi": 0.8942704684353616,
+    "gold_bn": 0.8672077470575594,
+    "gold_per_class": {
+      "Favour": {
+        "precision": 0.956989247311828,
+        "recall": 0.8090909090909091,
+        "f1": 0.8768472906403941,
+        "support": 110
+      },
+      "Against": {
+        "precision": 0.8849557522123894,
+        "recall": 0.9615384615384616,
+        "f1": 0.9216589861751152,
+        "support": 104
+      },
+      "None": {
+        "precision": 0.81,
+        "recall": 0.8804347826086957,
+        "f1": 0.84375,
+        "support": 92
+      }
+    },
+    "confusion": [
+      [
+        89,
+        6,
+        15
+      ],
+      [
+        0,
+        100,
+        4
+      ],
+      [
+        4,
+        7,
+        81
+      ]
+    ],
+    "challenge_fail": 0.1706642066420664,
+    "challenge_per_category": {
+      "codemixed": 0.08333333333333333,
+      "conspiracy": 0.36666666666666664,
+      "different_target": 0.26666666666666666,
+      "dir_negation": 0.53125,
+      "emoji": 0.15,
+      "implicit": 0.3,
+      "inv_elongation": 0.2,
+      "inv_emoji_append": 0.16666666666666666,
+      "inv_mention_prepend": 0.06666666666666667,
+      "inv_punct_strip": 0.0,
+      "inv_roman_span": 0.06666666666666667,
+      "inv_typo": 0.1,
+      "inv_url_append": 0.06666666666666667,
+      "inv_whitespace": 0.0,
+      "long": 0.0,
+      "negation": 0.1,
+      "neutral_topic": 0.03333333333333333,
+      "offtopic": 0.0,
+      "romanized": 0.1,
+      "sarcasm": 0.5,
+      "short": 0.21666666666666667,
+      "typos": 0.06666666666666667
+    },
+    "gold_acc_by_category": {
+      "codemixed": 0.9090909090909091,
+      "conspiracy": 1.0,
+      "different_target": 0.5625,
+      "emoji": 0.875,
+      "explicit": 0.8043478260869565,
+      "implicit": 0.8,
+      "long": 1.0,
+      "negation": 0.8636363636363636,
+      "neutral_topic": 0.9666666666666667,
+      "offtopic": 1.0,
+      "romanized": 0.90625,
+      "sarcasm": 0.95,
+      "short": 0.8888888888888888,
+      "typos": 1.0
+    }
+  },
+  "gold_diff_ci95": [
+    0.06943697102140327,
+    0.16120501583528468
+  ],
+  "gold_diff": 0.1145322138568361
+}

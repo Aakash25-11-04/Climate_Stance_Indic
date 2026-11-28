@@ -186,6 +186,19 @@ class TransformerStanceModel:
                     bad += 1
             self.history.append(rec)
             log(f"[train] {self.name} epoch {ep + 1}: " + " ".join(f"{k}={v:.4f}" if isinstance(v, float) else f"{k}={v}" for k, v in rec.items()))
+            # Collapse guard: some seeds never leave the majority-class solution (dev macro F1 ~0.25 after
+            # epoch 1, while healthy runs reach ~0.48). Restart from the pre-trained weights with a new seed
+            # instead of wasting the remaining epochs. Uses dev only.
+            retries = getattr(self, "collapse_retries", 2)
+            if ep == 0 and dev is not None and rec.get("dev_macro_f1", 1.0) < getattr(self, "collapse_threshold", 0.35) and retries > 0:
+                log(f"[train] collapse detected (dev macro F1 {rec['dev_macro_f1']:.3f} after epoch 1); "
+                    f"restarting with seed {self.seed + 1000}")
+                del opt, sched, scaler
+                self.model = None
+                torch.cuda.empty_cache()
+                self.seed += 1000
+                self.collapse_retries = retries - 1
+                return self.fit(texts, labels, languages, dev=dev, log=log)
             if dev is not None and bad >= self.patience:
                 log("[train] early stopping")
                 break

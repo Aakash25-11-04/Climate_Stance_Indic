@@ -1,0 +1,37 @@
+train 22878 dev 1402 gold 306 challenge ['mft', 'invariance', 'directional']
+
+=== muril_pair_claim-en_weighted_ce_tgt_s42 ===
+Some weights of BertForSequenceClassification were not initialized from the model checkpoint at google/muril-base-cased and are newly initialized: ['classifier.bias', 'classifier.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+[train] epoch 1 step 200/1430 loss 1.0891 0.9 min
+[train] epoch 1 step 400/1430 loss 1.0674 1.7 min
+[train] epoch 1 step 600/1430 loss 1.0500 2.6 min
+[train] epoch 1 step 800/1430 loss 1.0258 3.5 min
+[train] epoch 1 step 1000/1430 loss 0.9986 4.4 min
+[train] epoch 1 step 1200/1430 loss 0.9724 5.3 min
+[train] epoch 1 step 1400/1430 loss 0.9462 6.2 min
+[train] muril_pair_claim-en epoch 1: epoch=1 train_loss=0.9423 minutes=6.3043 dev_macro_f1=0.5889 dev_accuracy=0.6626
+[train] epoch 2 step 200/1430 loss 0.7161 7.3 min
+[train] epoch 2 step 400/1430 loss 0.7002 8.2 min
+[train] epoch 2 step 600/1430 loss 0.6876 9.0 min
+[train] epoch 2 step 800/1430 loss 0.6760 9.9 min
+[train] epoch 2 step 1000/1430 loss 0.6607 10.7 min
+[train] epoch 2 step 1200/1430 loss 0.6489 11.5 min
+[train] epoch 2 step 1400/1430 loss 0.6415 12.3 min
+[train] muril_pair_claim-en epoch 2: epoch=2 train_loss=0.6414 minutes=12.4274 dev_macro_f1=0.6507 dev_accuracy=0.7126
+[train] epoch 3 step 200/1430 loss 0.5001 13.3 min
+[train] epoch 3 step 400/1430 loss 0.4999 14.1 min
+[train] epoch 3 step 600/1430 loss 0.4924 14.9 min
+[train] epoch 3 step 800/1430 loss 0.4856 15.7 min
+[train] epoch 3 step 1000/1430 loss 0.4858 16.5 min
+[train] epoch 3 step 1200/1430 loss 0.4846 17.4 min
+[train] epoch 3 step 1400/1430 loss 0.4790 18.2 min
+[train] muril_pair_claim-en epoch 3: epoch=3 train_loss=0.4788 minutes=18.2944 dev_macro_f1=0.6599 dev_accuracy=0.7147
+dev macro F1 0.6599 | gold macro F1 0.7922 | challenge fail 0.220 | 18.5 min
+macro F1 0.7922  acc 0.7941  n=306
+  Favour   P 0.866 R 0.645 F1 0.740 (n=110)
+  Against  P 0.827 R 0.875 F1 0.850 (n=104)
+  None     P 0.711 R 0.880 F1 0.786 (n=92)
+  [bn] macro F1 0.8088 acc 0.8105 n=153
+  [hi] macro F1 0.7749 acc 0.7778 n=153
+saved -> C:\Users\aakas\Desktop\HTTP\models\muril_pair_claim-en_tgt

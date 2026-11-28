@@ -1,0 +1,109 @@
+id,text,language,label,category,script,source_type
+devhand_000,"धरती का तापमान हर साल बढ़ रहा है, इसे रोकना हमारी ज़िम्मेदारी है।",hi,Favour,explicit,devanagari,handcrafted_validation
+devhand_001,"जो लोग कहते हैं कि ग्लोबल वार्मिंग अफ़वाह है, उन्हें एक बार हिमालय के गाँवों में जाकर देखना चाहिए।",hi,Favour,quoted_denial,devanagari,handcrafted_validation
+devhand_002,यह मानना गलत है कि मौसम का बदलना कोई बड़ी बात नहीं है।,hi,Favour,negated_denial,devanagari,handcrafted_validation
+devhand_003,"हमारे कुएँ हर गर्मी में पहले से जल्दी सूख जाते हैं, पता नहीं आगे क्या होगा।",hi,Favour,implicit,devanagari,handcrafted_validation
+devhand_004,जलवायु संकट को मज़ाक समझने की गलती मत करो।,hi,Favour,negated_denial,devanagari,handcrafted_validation
+devhand_005,"कुछ लोग अब भी इसे विदेशी साज़िश बताते हैं, जबकि हमारे खेत बर्बाद हो रहे हैं।",hi,Favour,quoted_denial,devanagari,handcrafted_validation
+devhand_006,अगले बीस साल में कार्बन कम नहीं हुआ तो मुंबई के कई हिस्से डूब सकते हैं।,hi,Favour,explicit,devanagari,handcrafted_validation
+devhand_007,"इस बार मानसून ढंग से आया ही नहीं, किसान परेशान हैं, ये बदलाव साफ़ दिख रहा है।",hi,Favour,implicit,devanagari,handcrafted_validation
+devhand_008,"गर्मी में बिजली की कटौती और पानी की किल्लत, ये सब बदलते मौसम का नतीजा है।",hi,Favour,implicit,devanagari,handcrafted_validation
+devhand_009,"ग्लेशियर पिघलने की खबरें डराती हैं, सरकार को अभी कदम उठाना चाहिए।",hi,Favour,explicit,devanagari,handcrafted_validation
+devhand_010,"हाँ हाँ, सब ठीक है, बस हर साल बाढ़ थोड़ी ज़्यादा आ जाती है 🙄",hi,Favour,sarcasm,devanagari,handcrafted_validation
+devhand_011,"बिजली बचाओ, गाड़ी कम चलाओ, आने वाली पीढ़ी के लिए ये ज़रूरी है 🌏",hi,Favour,explicit,devanagari,handcrafted_validation
+devhand_012,"ये सब ग्लोबल वार्मिंग का शोर बेवजह है, धरती अपने हिसाब से ठीक है।",hi,Against,explicit,devanagari,handcrafted_validation
+devhand_013,"वाह, जनवरी में ठिठुरन और फिर भी कहते हैं धरती गरम हो रही है 😂",hi,Against,sarcasm,devanagari,handcrafted_validation
+devhand_014,"इन जलवायु वालों को बस चंदा चाहिए, असली मुद्दा कुछ और है।",hi,Against,conspiracy,devanagari,handcrafted_validation
+devhand_015,"मौसम सदियों से बदलता आया है, इसमें इंसानों का कोई हाथ नहीं।",hi,Against,natural_cycle,devanagari,handcrafted_validation
+devhand_016,मुझे नहीं लगता कि ग्लोबल वार्मिंग जैसी कोई चीज़ सच में है।,hi,Against,negation,devanagari,handcrafted_validation
+devhand_017,"बड़े देश खुद धुआँ उड़ाते हैं और हमें जलवायु का पाठ पढ़ाते हैं, सब नाटक है।",hi,Against,conspiracy,devanagari,handcrafted_validation
+devhand_018,जलवायु परिवर्तन का हौआ खड़ा करके लोगों को डराया जा रहा है।,hi,Against,explicit,devanagari,handcrafted_validation
+devhand_019,"हमारे दादा के ज़माने में भी ऐसी गर्मी पड़ती थी, कुछ नया नहीं है।",hi,Against,natural_cycle,devanagari,handcrafted_validation
+devhand_020,ये वैज्ञानिक भी पैसे के लिए कुछ भी बोल देते हैं।,hi,Against,conspiracy,devanagari,handcrafted_validation
+devhand_021,कल दिल्ली में अधिकतम तापमान 34 डिग्री रहने का अनुमान है।,hi,None,weather,devanagari,handcrafted_validation
+devhand_022,जलवायु परिवर्तन पर कोई अच्छी किताब बताइए?,hi,None,question,devanagari,handcrafted_validation
+devhand_023,पर्यावरण मंत्री आज पटना में एक बैठक को संबोधित करेंगे।,hi,None,event_news,devanagari,handcrafted_validation
+devhand_024,"पता नहीं कौन सही है, दोनों तरफ़ के लोग अपनी-अपनी बात कह रहे हैं।",hi,None,undecided,devanagari,handcrafted_validation
+devhand_025,भाई ये वीडियो किस कैमरे से बनाया है?,hi,None,offtopic,devanagari,handcrafted_validation
+devhand_026,नई मेट्रो लाइन अगले महीने शुरू होगी।,hi,None,offtopic,devanagari,handcrafted_validation
+devhand_027,कल स्कूल में पर्यावरण दिवस पर निबंध प्रतियोगिता है।,hi,None,event_news,devanagari,handcrafted_validation
+devhand_028,क्या कोई बता सकता है कि कार्बन क्रेडिट क्या होता है?,hi,None,question,devanagari,handcrafted_validation
+devhand_029,सौर ऊर्जा सस्ती है लेकिन बैटरी बहुत महंगी है।,hi,None,different_target,devanagari,handcrafted_validation
+devhand_030,सरकार की नई पेट्रोल नीति बिल्कुल बेकार है।,hi,None,different_target,devanagari,handcrafted_validation
+devhand_031,"log bolte hai ye sab natak hai, par hamare shehar me 47 degree pahunch gaya, ab to maano",hi,Favour,quoted_denial,latin,handcrafted_validation
+devhand_032,climate change ko halka lena sabse badi galti hogi,hi,Favour,negated_denial,latin,handcrafted_validation
+devhand_033,"ped kat rahe hai, nadiyan sookh rahi hai, bachchon ke liye kya chhodenge hum?",hi,Favour,implicit,latin,handcrafted_validation
+devhand_034,ye kehna bilkul galat hai ki global warming sirf kahani hai,hi,Favour,negated_denial,latin,handcrafted_validation
+devhand_035,"mausam bilkul pagal ho gaya hai, ye natural nahi lagta, kuch karna padega",hi,Favour,implicit,latin,handcrafted_validation
+devhand_036,jo log isko fake bolte hai unke ghar me ek din bina pankhe reh ke dekho,hi,Favour,quoted_denial,latin,handcrafted_validation
+devhand_037,"global warming ek business hai bhai, solar panel bechne ka",hi,Against,conspiracy,latin,handcrafted_validation
+devhand_038,itni thand pad rahi hai aur news wale garmi garmi chilla rahe hai lol,hi,Against,sarcasm,latin,handcrafted_validation
+devhand_039,climate ka darr dikha ke tax badhate hai bas,hi,Against,conspiracy,latin,handcrafted_validation
+devhand_040,"sab media ka hype hai, kuch nahi hone wala",hi,Against,explicit,latin,handcrafted_validation
+devhand_041,pehle ice age aayi thi tab kaun sa factory tha? natural cycle hai,hi,Against,natural_cycle,latin,handcrafted_validation
+devhand_042,kal barish hogi kya? kisi ko pata hai,hi,None,weather,latin,handcrafted_validation
+devhand_043,"climate change par mera project kal submit karna hai, help karo",hi,None,question,latin,handcrafted_validation
+devhand_044,abhi tak decide nahi kar paya ki ye sach hai ya nahi,hi,None,undecided,latin,handcrafted_validation
+devhand_045,"aaj office me climate pe presentation thi, theek thi",hi,None,event_news,latin,handcrafted_validation
+devhand_046,koi batao electric scooter lena chahiye ya nahi,hi,None,offtopic,latin,handcrafted_validation
+devhand_047,ye nayi parking policy bekar hai,hi,None,different_target,latin,handcrafted_validation
+devhand_048,"Seriously guys, heatwave har saal worse ho rahi hai, ye koi coincidence nahi hai",hi,Favour,implicit,latin,handcrafted_validation
+devhand_049,"Deniers ki baat sunke hasi aati hai, data clearly dikha raha hai warming ho rahi hai",hi,Favour,quoted_denial,latin,handcrafted_validation
+devhand_050,"Climate crisis ek overrated topic hai, real problems pe focus karo",hi,Against,explicit,latin,handcrafted_validation
+devhand_051,"Yeh sab activists ka propaganda hai, kuch real nahi",hi,Against,conspiracy,latin,handcrafted_validation
+devhand_052,Climate summit ka live stream kahan dekh sakte hai?,hi,None,question,latin,handcrafted_validation
+devhand_053,"Mera AC kharab ho gaya, koi achha mechanic batao Noida me",hi,None,offtopic,latin,handcrafted_validation
+devhand_054,"পৃথিবীর তাপমাত্রা বাড়ছে, এখনই সবাইকে সচেতন হতে হবে।",bn,Favour,explicit,bengali,handcrafted_validation
+devhand_055,"যারা বলে জলবায়ু পরিবর্তন মিথ্যা, তারা একবার সুন্দরবনে গিয়ে দেখুক।",bn,Favour,quoted_denial,bengali,handcrafted_validation
+devhand_056,এটা ভাবা ভুল যে বিশ্ব উষ্ণায়ন নিয়ে চিন্তার কিছু নেই।,bn,Favour,negated_denial,bengali,handcrafted_validation
+devhand_057,আমাদের পুকুরের পানি এখন আগের চেয়ে অনেক তাড়াতাড়ি শুকিয়ে যায়।,bn,Favour,implicit,bengali,handcrafted_validation
+devhand_058,"লবণাক্ত পানির জন্য উপকূলের মানুষ ঘর ছেড়ে শহরে চলে আসছে, এটা ভয়ংকর।",bn,Favour,implicit,bengali,handcrafted_validation
+devhand_059,জলবায়ু সংকটকে হালকাভাবে দেখা মানে ভবিষ্যৎ প্রজন্মের সাথে অন্যায় করা।,bn,Favour,negated_denial,bengali,handcrafted_validation
+devhand_060,"কিছু মানুষ এখনও একে গুজব বলে, অথচ প্রতি বছর ঘূর্ণিঝড় বাড়ছে।",bn,Favour,quoted_denial,bengali,handcrafted_validation
+devhand_061,কার্বন নিঃসরণ না কমালে ঢাকার অনেক এলাকা পানির নিচে চলে যাবে।,bn,Favour,explicit,bengali,handcrafted_validation
+devhand_062,"গরমে ধান নষ্ট হচ্ছে, কৃষকরা দিশেহারা, আবহাওয়া আর আগের মতো নেই।",bn,Favour,implicit,bengali,handcrafted_validation
+devhand_063,"হিমবাহ গলার খবর শুনে ভয় লাগে, সরকারকে এখনই ব্যবস্থা নিতে হবে।",bn,Favour,explicit,bengali,handcrafted_validation
+devhand_064,"হ্যাঁ হ্যাঁ, সব ঠিক আছে, শুধু প্রতি বছর বন্যাটা একটু বেশি হয় 🙄",bn,Favour,sarcasm,bengali,handcrafted_validation
+devhand_065,"বিদ্যুৎ বাঁচান, গাড়ি কম চালান, পরের প্রজন্মের জন্য এটা জরুরি 🌏",bn,Favour,explicit,bengali,handcrafted_validation
+devhand_066,"বিশ্ব উষ্ণায়নের কথা সব বানানো, আবহাওয়া আগের মতোই আছে।",bn,Against,explicit,bengali,handcrafted_validation
+devhand_067,"বাহ, পৌষ মাসে এত শীত, তবুও নাকি পৃথিবী গরম হচ্ছে 😂",bn,Against,sarcasm,bengali,handcrafted_validation
+devhand_068,এসব জলবায়ু প্রকল্প শুধু টাকা আত্মসাতের ধান্দা।,bn,Against,conspiracy,bengali,handcrafted_validation
+devhand_069,"প্রকৃতি নিজের নিয়মে চলে, মানুষের কারণে কিছু বদলায় না।",bn,Against,natural_cycle,bengali,handcrafted_validation
+devhand_070,আমার মনে হয় না বিশ্ব উষ্ণায়ন বলে সত্যিই কিছু আছে।,bn,Against,negation,bengali,handcrafted_validation
+devhand_071,"উন্নত দেশগুলো নিজেরা দূষণ করে আর গরিব দেশকে জ্ঞান দেয়, পুরোটাই নাটক।",bn,Against,conspiracy,bengali,handcrafted_validation
+devhand_072,জলবায়ু পরিবর্তনের জুজু দেখিয়ে মানুষকে ভয় দেখানো হচ্ছে।,bn,Against,explicit,bengali,handcrafted_validation
+devhand_073,"আমাদের দাদার আমলেও এমন গরম পড়ত, নতুন কিছু না।",bn,Against,natural_cycle,bengali,handcrafted_validation
+devhand_074,এই বিজ্ঞানীরা টাকার জন্য যা খুশি বলে।,bn,Against,conspiracy,bengali,handcrafted_validation
+devhand_075,আগামীকাল চট্টগ্রামে হালকা থেকে মাঝারি বৃষ্টি হতে পারে।,bn,None,weather,bengali,handcrafted_validation
+devhand_076,জলবায়ু নিয়ে পড়ার মতো সহজ কোনো বই আছে?,bn,None,question,bengali,handcrafted_validation
+devhand_077,পরিবেশমন্ত্রী আজ খুলনায় একটি সভায় বক্তব্য দেবেন।,bn,None,event_news,bengali,handcrafted_validation
+devhand_078,"কে ঠিক বলছে বুঝতে পারছি না, দুই পক্ষেরই যুক্তি আছে।",bn,None,undecided,bengali,handcrafted_validation
+devhand_079,এই গানের নাম কী কেউ বলবেন?,bn,None,offtopic,bengali,handcrafted_validation
+devhand_080,নতুন ফ্লাইওভার আগামী মাসে খুলে দেওয়া হবে।,bn,None,offtopic,bengali,handcrafted_validation
+devhand_081,কাল স্কুলে পরিবেশ দিবসে রচনা প্রতিযোগিতা আছে।,bn,None,event_news,bengali,handcrafted_validation
+devhand_082,কার্বন ক্রেডিট কী জিনিস কেউ বুঝিয়ে বলবেন?,bn,None,question,bengali,handcrafted_validation
+devhand_083,সোলার প্যানেল সস্তা হলেও ব্যাটারির দাম অনেক বেশি।,bn,None,different_target,bengali,handcrafted_validation
+devhand_084,সরকারের নতুন বিদ্যুৎ নীতি একেবারে বাজে।,bn,None,different_target,bengali,handcrafted_validation
+devhand_085,"sobai bole eta natok, kintu amader nodi te pani nei, ekhono ki bisshas korben na?",bn,Favour,quoted_denial,latin,handcrafted_validation
+devhand_086,"ei bipod ke tuchho kore dekha thik na, pore pastate hobe",bn,Favour,negated_denial,latin,handcrafted_validation
+devhand_087,"protibochor gorom barche, bachchader jonno ki rekhe jacchi amra?",bn,Favour,implicit,latin,handcrafted_validation
+devhand_088,eta bola ekdom bhul je climate change shudhu golpo,bn,Favour,negated_denial,latin,handcrafted_validation
+devhand_089,"abohawa ekdom pagol hoye geche, eta natural na, kichu korte hobe",bn,Favour,implicit,latin,handcrafted_validation
+devhand_090,jara eke fake bole tader ekdin fan chara thakte dao,bn,Favour,quoted_denial,latin,handcrafted_validation
+devhand_091,"global warming ekta byabsa, solar panel bikrir jonno",bn,Against,conspiracy,latin,handcrafted_validation
+devhand_092,"eto thanda porche ar news e bolche prithibi gorom hocche, haha",bn,Against,sarcasm,latin,handcrafted_validation
+devhand_093,"climate er bhoy dekhiye tax barache, ar kichu na",bn,Against,conspiracy,latin,handcrafted_validation
+devhand_094,"sob media r hype, kichui hobe na",bn,Against,explicit,latin,handcrafted_validation
+devhand_095,age borof jug chilo tokhon kon factory chilo? natural cycle,bn,Against,natural_cycle,latin,handcrafted_validation
+devhand_096,kal brishti hobe? keu janen?,bn,None,weather,latin,handcrafted_validation
+devhand_097,"climate change niye amar assignment ache, ektu help korun",bn,None,question,latin,handcrafted_validation
+devhand_098,ekhono thik korte parini eta sotti na mithye,bn,None,undecided,latin,handcrafted_validation
+devhand_099,"aj office e climate niye presentation chilo, motamuti",bn,None,event_news,latin,handcrafted_validation
+devhand_100,electric scooter kena uchit kina keu bolben?,bn,None,offtopic,latin,handcrafted_validation
+devhand_101,notun parking niom ta ekdom faltu,bn,None,different_target,latin,handcrafted_validation
+devhand_102,"Honestly heatwave protibochor worse hocche, eta coincidence na",bn,Favour,implicit,latin,handcrafted_validation
+devhand_103,"Deniers der kotha shune hasi pay, data clearly dekhacche warming hocche",bn,Favour,quoted_denial,latin,handcrafted_validation
+devhand_104,"Climate crisis ekta overrated topic, real problem e focus koro",bn,Against,explicit,latin,handcrafted_validation
+devhand_105,"Eta sob activist der propaganda, real kichu na",bn,Against,conspiracy,latin,handcrafted_validation
+devhand_106,Climate summit er live stream kothay dekha jabe?,bn,None,question,latin,handcrafted_validation
+devhand_107,"Amar AC kharap hoye geche, Mirpur e bhalo mechanic ke ache?",bn,None,offtopic,latin,handcrafted_validation
