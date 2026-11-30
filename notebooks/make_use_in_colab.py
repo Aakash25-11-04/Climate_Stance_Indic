@@ -52,12 +52,17 @@ as in the input and in the same order."""),
     code("""GROUP_ID = "7"
 from google.colab import files
 
-uploaded = files.upload()
-name = next(iter(uploaded))
+uploaded = files.upload()   # choose input.csv (not the notebook)
+csvs = [n for n in uploaded if n.lower().endswith(".csv")]
+if not csvs:
+    raise SystemExit(f"Please choose a .csv file (you chose {list(uploaded)}). Run this cell again.")
+name = csvs[0]
 df = pd.read_csv(name, dtype=str, keep_default_na=False, encoding="utf-8-sig")   # IDs stay text ("007" stays "007")
 df.columns = [c.strip() for c in df.columns]
-id_col = next(c for c in df.columns if c.lower() == "id")
-text_col = next(c for c in df.columns if c.lower() == "text")
+id_col = next((c for c in df.columns if c.lower() == "id"), None)
+text_col = next((c for c in df.columns if c.lower() == "text"), None)
+if id_col is None or text_col is None:
+    raise SystemExit(f"The CSV needs columns 'Id' and 'text'; it has {list(df.columns)}")
 
 texts = [t if t.strip() else "." for t in df[text_col]]
 langs = [guess_language(t) for t in texts]
