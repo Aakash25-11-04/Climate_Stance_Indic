@@ -76,7 +76,30 @@ assert out[id_col].tolist() == df[id_col].tolist() and len(out) == len(df), "Id 
 dest = f"output_{GROUP_ID}.csv"
 out.to_csv(dest, index=False, encoding="utf-8")
 print(dest, len(out), "rows", out["label"].value_counts().to_dict())
-files.download(dest)"""),
+print("saved in Colab at", os.path.abspath(dest))
+
+# Download: (1) browser download started automatically, (2) Colab's own download, (3) a button to click
+import base64
+from IPython.display import HTML, display
+b64 = base64.b64encode(open(dest, "rb").read()).decode()
+display(HTML(f'''
+<a id="dl_{GROUP_ID}" download="{dest}" href="data:text/csv;base64,{b64}"
+   style="display:inline-block;padding:10px 18px;background:#1a73e8;color:#fff;border-radius:6px;
+          font-weight:bold;text-decoration:none;margin-top:8px">Download {dest}</a>
+<script>document.getElementById("dl_{GROUP_ID}").click();</script>'''))
+try:
+    files.download(dest)
+except Exception as e:
+    print("Colab download not available here:", e)
+print("If no file appeared in your Downloads folder, click the blue button above.")
+
+SAVE_TO_DRIVE = False   # set to True to also save a copy in your Google Drive (asks for permission once)
+if SAVE_TO_DRIVE:
+    from google.colab import drive
+    drive.mount("/content/drive")
+    import shutil
+    shutil.copy(dest, f"/content/drive/MyDrive/{dest}")
+    print("also saved to Google Drive: MyDrive/" + dest)"""),
 ]
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={
