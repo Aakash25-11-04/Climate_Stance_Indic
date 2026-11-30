@@ -11,6 +11,7 @@ re-encode a sentence.
 from __future__ import annotations
 
 import hashlib
+import os
 import sqlite3
 from pathlib import Path
 
@@ -40,16 +41,28 @@ class EmbeddingCache:
     @property
     def con(self):
         if self._con is None:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
             self._con = sqlite3.connect(self.path)
             self._con.execute("CREATE TABLE IF NOT EXISTS e (k TEXT PRIMARY KEY, dim INTEGER, v BLOB)")
             self._con.commit()
         return self._con
 
-    def __getstate__(self):  # picklable: drop the live connection
-        return {"path": self.path}
+    def __getstate__(self):
+        # Picklable and portable: drop the live connection and store the path as a plain string, relative to the
+        # repository when possible (a pickled WindowsPath cannot be loaded on Linux, e.g. in Colab).
+        root = abs_path(".")
+        try:
+            p = self.path.relative_to(root).as_posix()
+        except ValueError:
+            p = str(self.path)
+        return {"path": p}
 
     def __setstate__(self, state):
-        self.path = state["path"]; self._con = None
+        p = str(state["path"])
+        if os.name != "nt" and (len(p) > 1 and p[1] == ":" or "\\" in p):
+            p = "data/cache/embeddings.sqlite"  # a Windows absolute path saved on another machine
+        self.path = abs_path(p) if not Path(p).is_absolute() else Path(p)
+        self._con = None
 
     @staticmethod
     def key(model: str, text: str) -> str:
