@@ -90,21 +90,22 @@ def classify(text: str, language: str, explain: str):
 
 
 def classify_csv(file, batch_size: int = 32):
-    """Batch prediction: CSV with an Id (or id) column and a text column -> CSV with Id,label in the same order."""
+    """Batch prediction: CSV/Excel with an id column and a text/comments column -> CSV with id,label in the same order."""
     import tempfile
 
     import pandas as pd
 
     from predict import guess_language
 
+    from stance.utils import read_input_table
+
     if file is None:
-        raise gr.Error("Upload a CSV file first.")
+        raise gr.Error("Upload a CSV or Excel file first.")
     path = file if isinstance(file, str) else file.name
-    df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
-    id_col = next((c for c in df.columns if c.strip().lower() == "id"), None)
-    text_col = next((c for c in df.columns if c.strip().lower() in ("text", "comment", "comments", "sentence")), None)
-    if id_col is None or text_col is None:
-        raise gr.Error(f"The CSV needs an Id column and a text column; found {list(df.columns)}")
+    try:
+        df, id_col, text_col = read_input_table(path)
+    except ValueError as e:
+        raise gr.Error(str(e))
     texts = [t if t.strip() else "." for t in df[text_col].tolist()]
     langs = [guess_language(t) for t in texts]
     labels = []
@@ -135,12 +136,12 @@ with gr.Blocks(title="Indic Climate Stance") as demo:
       gr.Examples(EXAMPLES, inputs=[txt])
       btn.click(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name="classify")
       txt.submit(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name=False)
-    with gr.Tab("CSV file (batch)"):
-        gr.Markdown("Upload a CSV with an **Id** column and a **text** column. You get back a CSV with **Id,label** "
-                    "in the same order as the input.")
-        csv_in = gr.File(label="Input CSV", file_types=[".csv"])
+    with gr.Tab("CSV / Excel file (batch)"):
+        gr.Markdown("Upload a CSV or Excel file with an **id** column and a **text** (or **comments**) column. "
+                    "You get back a CSV with **id,label** in the same order as the input.")
+        csv_in = gr.File(label="Input CSV / Excel", file_types=[".csv", ".xlsx", ".xls"])
         csv_btn = gr.Button("Predict all rows", variant="primary")
-        csv_out = gr.File(label="Predictions (Id,label)")
+        csv_out = gr.File(label="Predictions (id,label)")
         csv_preview = gr.Dataframe(label="First 20 predictions")
         csv_btn.click(classify_csv, inputs=[csv_in], outputs=[csv_out, csv_preview], api_name="classify_csv")
     gr.Markdown("Labels: **Favour** = agrees the claim / supports action; **Against** = denies or minimises; "

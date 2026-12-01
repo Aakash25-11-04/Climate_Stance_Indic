@@ -177,6 +177,47 @@ def read_data(path: str | Path, **kw) -> "pd.DataFrame":
     return df
 
 
+TEXT_COLUMNS = ("text", "comments", "comment", "sentence", "texts")
+
+
+def read_input_table(path: str | Path) -> tuple["pd.DataFrame", str, str]:
+    """Read comments to label from .csv, .xlsx or .xls, for prediction (not for training data).
+
+    Every cell is read as text, so IDs keep their exact form ("007" stays "007"; a number cell 12 becomes "12").
+    The ID column is found by name in any case (id / Id / ID); the text column may be called text, comments,
+    comment or sentence. Rows that are completely empty (common at the bottom of Excel sheets) are dropped.
+    Returns (dataframe, id_column, text_column); id_column is "id" with generated values if the file has none.
+    """
+    import pandas as pd
+
+    path = Path(path)
+    ext = path.suffix.lower()
+    if ext in (".xlsx", ".xlsm", ".xls"):
+        sheets = pd.read_excel(path, sheet_name=None, dtype=str, keep_default_na=False,
+                               engine="xlrd" if ext == ".xls" else "openpyxl")
+        sheets = {n: s for n, s in sheets.items() if not s.replace("", pd.NA).dropna(how="all").empty}
+        if not sheets:
+            raise ValueError(f"{path.name}: no data found in any sheet")
+        if len(sheets) > 1:
+            raise ValueError(f"{path.name}: several sheets contain data ({list(sheets)}); keep only the one to label")
+        df = next(iter(sheets.values()))
+    else:
+        df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
+    df.columns = [str(c).strip() for c in df.columns]
+    df = df.loc[~(df.apply(lambda col: col.astype(str).str.strip()) == "").all(axis=1)].reset_index(drop=True)
+    for c in df.columns:
+        df[c] = df[c].astype(str).str.strip() if c.lower() == "id" else df[c].astype(str)
+    lower = {c.lower(): c for c in df.columns}
+    text_col = next((lower[t] for t in TEXT_COLUMNS if t in lower), None)
+    if text_col is None:
+        raise ValueError(f"{path.name}: needs a text column ({' / '.join(TEXT_COLUMNS)}); found {list(df.columns)}")
+    id_col = lower.get("id")
+    if id_col is None:
+        id_col = "id"
+        df.insert(0, id_col, [f"row_{i}" for i in range(len(df))])
+    return df, id_col, text_col
+
+
 def save_json(obj: Any, path: str | Path) -> None:
     path = abs_path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

@@ -31,7 +31,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import re  # noqa: E402
 
 from stance.preprocessing.normalize import _BENGALI, _DEVANAGARI, detect_script  # noqa: E402,F401
-from stance.utils import LABELS, abs_path, read_data  # noqa: E402
+from stance.utils import LABELS, abs_path, read_data, read_input_table  # noqa: E402
 
 
 # Frequent function words that separate Romanized Bengali from Romanized Hindi. Words shared by both
@@ -142,19 +142,13 @@ def main() -> None:
                     help="write only <Id column>,label, with the input's Id values and order unchanged")
     args = ap.parse_args()
 
-    # Read every column as text so IDs such as "007" are not turned into 7; utf-8-sig drops an Excel BOM.
-    df = pd.read_csv(abs_path(args.input), dtype=str, keep_default_na=False, encoding="utf-8-sig")
-    df.columns = [c.strip() for c in df.columns]
-    if "text" not in df.columns:
-        alias = next((c for c in df.columns if c.lower() in ("text", "comment", "comments", "sentence")), None)
-        if alias is None:
-            raise SystemExit("input CSV needs a 'text' (or 'comment') column")
-        df = df.rename(columns={alias: "text"})
-    id_col = next((c for c in df.columns if c.lower() == "id"), None)
-    if id_col is None:
-        id_col = "id"
-        df[id_col] = [f"row_{i}" for i in range(len(df))]
-    df["text"] = df["text"].fillna("").astype(str)
+    # .csv, .xlsx or .xls; every cell is read as text so IDs such as "007" are not turned into 7.
+    try:
+        df, id_col, text_col = read_input_table(abs_path(args.input))
+    except ValueError as e:
+        raise SystemExit(str(e))
+    if text_col != "text":
+        df = df.rename(columns={text_col: "text"})
     if "language" not in df.columns or (df["language"] == "").all():
         df["language"] = df["text"].map(guess_language)
     if not args.hub and not abs_path(f"models/{args.model}/MODEL.json").exists():
