@@ -89,8 +89,12 @@ def classify(text: str, language: str, explain: str):
     return probs_d, html_out, info
 
 
-def classify_csv(file, batch_size: int = 32):
-    """Batch prediction: CSV/Excel with an id column and a text/comments column -> CSV with id,label in the same order."""
+GROUP_ID = os.environ.get("GROUP_ID", "7")
+
+
+def classify_csv(file, progress=gr.Progress(), batch_size: int = 32):
+    """Batch prediction: CSV/Excel with an id column and a text/comments column -> output_<group>.csv with id,label
+    in the same order as the input."""
     import tempfile
 
     import pandas as pd
@@ -100,7 +104,7 @@ def classify_csv(file, batch_size: int = 32):
     from stance.utils import read_input_table
 
     if file is None:
-        raise gr.Error("Upload a CSV or Excel file first.")
+        return None, None, ""
     path = file if isinstance(file, str) else file.name
     try:
         df, id_col, text_col = read_input_table(path)
@@ -109,18 +113,34 @@ def classify_csv(file, batch_size: int = 32):
     texts = [t if t.strip() else "." for t in df[text_col].tolist()]
     langs = [guess_language(t) for t in texts]
     labels = []
-    for b in range(0, len(texts), batch_size):
+    for b in progress.tqdm(range(0, len(texts), batch_size), desc="Predicting"):
         p = np.asarray(MODEL.predict_proba(texts[b:b + batch_size], langs[b:b + batch_size]))
         labels += [LABELS[i] for i in p.argmax(1)]
-    out = pd.DataFrame({id_col: df[id_col], "label": labels})
-    stem = Path(path).stem
-    dest = Path(tempfile.mkdtemp()) / f"predictions_{stem}.csv"
+    out = pd.DataFrame({id_col: df[id_col].values, "label": labels})
+    assert out[id_col].tolist() == df[id_col].tolist()
+    dest = Path(tempfile.mkdtemp()) / f"output_{GROUP_ID}.csv"
     out.to_csv(dest, index=False, encoding="utf-8")
-    return str(dest), out.head(20)
+    counts = out["label"].value_counts()
+    summary = (f"**Done: {len(out)} rows** from `{Path(path).name}` (id column `{id_col}`, text column `{text_col}`). "
+               + " · ".join(f"{l}: {int(counts.get(l, 0))}" for l in LABELS)
+               + f"<br>Download **output_{GROUP_ID}.csv** below.")
+    return str(dest), out.head(20), summary
 
 
 with gr.Blocks(title="Indic Climate Stance") as demo:
     gr.Markdown(f"## Indic Climate Stance Detection\nStance of a Hindi / Bengali (native, Romanized or code-mixed) comment toward the claim: **\"{CLAIM}\"**")
+    with gr.Tab("Predict a file (drag & drop)"):
+        gr.Markdown("**Drag and drop** a CSV or Excel file (`.csv`, `.xlsx`, `.xls`) into the box below, or click it "
+                    "to choose one. The file needs an **id** column and a **text** or **comments** column. Prediction "
+                    f"starts as soon as the file is dropped; you get **output_{GROUP_ID}.csv** with **id,label** in "
+                    "the same order as the input.")
+        csv_in = gr.File(label="Drop the CSV / Excel file here", file_types=[".csv", ".xlsx", ".xls"], height=160)
+        csv_summary = gr.Markdown()
+        csv_out = gr.File(label=f"Result: output_{GROUP_ID}.csv (click to download)", height=90)
+        csv_btn = gr.Button("Predict again", variant="secondary")
+        csv_preview = gr.Dataframe(label="First 20 predictions")
+        csv_in.upload(classify_csv, inputs=[csv_in], outputs=[csv_out, csv_preview, csv_summary], api_name=False)
+        csv_btn.click(classify_csv, inputs=[csv_in], outputs=[csv_out, csv_preview, csv_summary], api_name="classify_csv")
     with gr.Tab("Single comment"):
       with gr.Row():
         with gr.Column(scale=3):
@@ -136,14 +156,6 @@ with gr.Blocks(title="Indic Climate Stance") as demo:
       gr.Examples(EXAMPLES, inputs=[txt])
       btn.click(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name="classify")
       txt.submit(classify, inputs=[txt, lang, expl], outputs=[out_label, out_html, info], api_name=False)
-    with gr.Tab("CSV / Excel file (batch)"):
-        gr.Markdown("Upload a CSV or Excel file with an **id** column and a **text** (or **comments**) column. "
-                    "You get back a CSV with **id,label** in the same order as the input.")
-        csv_in = gr.File(label="Input CSV / Excel", file_types=[".csv", ".xlsx", ".xls"])
-        csv_btn = gr.Button("Predict all rows", variant="primary")
-        csv_out = gr.File(label="Predictions (id,label)")
-        csv_preview = gr.Dataframe(label="First 20 predictions")
-        csv_btn.click(classify_csv, inputs=[csv_in], outputs=[csv_out, csv_preview], api_name="classify_csv")
     gr.Markdown("Labels: **Favour** = agrees the claim / supports action; **Against** = denies or minimises; "
                 "**None** = neutral, unrelated or no clear stance. See the model card for limitations.")
 
