@@ -143,6 +143,9 @@ def main() -> None:
     args = ap.parse_args()
 
     # .csv, .xlsx or .xls; every cell is read as text so IDs such as "007" are not turned into 7.
+    if not abs_path(args.input).exists():
+        raise SystemExit(f"Input file not found: {abs_path(args.input)}\n"
+                         "Check the file name, or copy the file into this folder and use just its name.")
     try:
         df, id_col, text_col = read_input_table(abs_path(args.input))
     except ValueError as e:
