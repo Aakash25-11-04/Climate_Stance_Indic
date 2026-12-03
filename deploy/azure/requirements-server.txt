@@ -1,0 +1,23 @@
+# Packages the web app needs on the server (torch is installed separately, CPU-only).
+# Versions match the ones the models were trained and saved with.
+numpy>=2.0,<3
+pandas>=2.2
+scikit-learn==1.9.1
+scipy>=1.13
+pyyaml>=6.0
+tqdm>=4.66
+transformers==4.57.6
+sentence-transformers==5.7.0
+huggingface_hub==0.36.2
+safetensors>=0.4
+sentencepiece>=0.2
+accelerate>=1.0
+indic-nlp-library>=0.92
+indic-transliteration>=2.3
+emoji>=2.12
+regex>=2024.9
+captum>=0.7
+lime>=0.2.0.1
+gradio==6.17.3
+openpyxl>=3.1
+xlrd>=2.0
