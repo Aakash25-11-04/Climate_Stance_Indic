@@ -17,6 +17,26 @@ HF_HOME_DIR="$HOME/.cache/huggingface"
 echo "== 0/5 network: Azure VMs have no IPv6 by default, and tools that try IPv6 first time out; use IPv4"
 printf 'net.ipv6.conf.all.disable_ipv6=1\nnet.ipv6.conf.default.disable_ipv6=1\n' | sudo tee /etc/sysctl.d/99-no-ipv6.conf >/dev/null
 sudo sysctl -q --system
+# Modern TLS clients (Python 3.11 builds with OpenSSL 3.5, uv) send a large ClientHello with post-quantum key
+# shares; on some Azure network paths full-size 1500-byte packets are dropped and the TLS handshake times out
+# (curl with the older system OpenSSL still works). A 1400-byte MTU fixes it; a small service keeps it after reboots.
+NIC=$(ip route show default | awk '{print $5; exit}')
+sudo tee /etc/systemd/system/mtu-fix.service >/dev/null <<EOF
+[Unit]
+Description=Lower MTU so large TLS handshakes are not dropped
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/sbin/ip link set $NIC mtu 1400
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
+EOF
+sudo systemctl daemon-reload
+sudo systemctl enable --now mtu-fix.service
 
 echo "== 1/5 system packages"
 sudo apt-get update -y
