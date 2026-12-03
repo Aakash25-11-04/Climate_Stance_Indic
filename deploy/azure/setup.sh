@@ -31,10 +31,12 @@ if ! command -v uv >/dev/null 2>&1; then
   curl -LsSf https://astral.sh/uv/install.sh | sh
 fi
 export PATH="$HOME/.local/bin:$PATH"
+export UV_HTTP_TIMEOUT=300          # be patient with slow downloads
+retry() { for i in 1 2 3; do "$@" && return 0; echo "retrying ($i/3) in 20 s..."; sleep 20; done; return 1; }
 uv venv .venv --python 3.11 --allow-existing
-uv pip install --python .venv/bin/python torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
-uv pip install --python .venv/bin/python -r deploy/azure/requirements-server.txt
-uv pip install --python .venv/bin/python -e . --no-deps
+retry uv pip install --python .venv/bin/python torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+retry uv pip install --python .venv/bin/python -r deploy/azure/requirements-server.txt
+retry uv pip install --python .venv/bin/python -e . --no-deps
 
 echo "== 4/5 download the model (about 8 GB) and the BGE-M3 encoder (about 2.3 GB); slow the first time"
 HF_HOME="$HF_HOME_DIR" .venv/bin/python - <<EOF
