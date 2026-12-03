@@ -14,6 +14,10 @@ APP_DIR="$HOME/Climate_Stance_Indic"
 PORT=7860
 HF_HOME_DIR="$HOME/.cache/huggingface"
 
+echo "== 0/5 network: Azure VMs have no IPv6 by default, and tools that try IPv6 first time out; use IPv4"
+printf 'net.ipv6.conf.all.disable_ipv6=1\nnet.ipv6.conf.default.disable_ipv6=1\n' | sudo tee /etc/sysctl.d/99-no-ipv6.conf >/dev/null
+sudo sysctl -q --system
+
 echo "== 1/5 system packages"
 sudo apt-get update -y
 sudo DEBIAN_FRONTEND=noninteractive apt-get install -y git curl
