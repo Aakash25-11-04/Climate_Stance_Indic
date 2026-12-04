@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 import os
 import sqlite3
+import threading
 from pathlib import Path
 
 import numpy as np
@@ -36,16 +37,20 @@ class EmbeddingCache:
     def __init__(self, path: str | Path = "data/cache/embeddings.sqlite"):
         self.path = abs_path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
-        self._con = None
+        self._local = threading.local()
 
     @property
     def con(self):
-        if self._con is None:
+        # One connection per thread: a SQLite connection may only be used by the thread that opened it, and the
+        # web app (Gradio) serves requests from several worker threads.
+        con = getattr(self._local, "con", None)
+        if con is None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self._con = sqlite3.connect(self.path)
-            self._con.execute("CREATE TABLE IF NOT EXISTS e (k TEXT PRIMARY KEY, dim INTEGER, v BLOB)")
-            self._con.commit()
-        return self._con
+            con = sqlite3.connect(self.path, timeout=30)
+            con.execute("CREATE TABLE IF NOT EXISTS e (k TEXT PRIMARY KEY, dim INTEGER, v BLOB)")
+            con.commit()
+            self._local.con = con
+        return con
 
     def __getstate__(self):
         # Picklable and portable: drop the live connection and store the path as a plain string, relative to the
@@ -62,7 +67,7 @@ class EmbeddingCache:
         if os.name != "nt" and (len(p) > 1 and p[1] == ":" or "\\" in p):
             p = "data/cache/embeddings.sqlite"  # a Windows absolute path saved on another machine
         self.path = abs_path(p) if not Path(p).is_absolute() else Path(p)
-        self._con = None
+        self._local = threading.local()
 
     @staticmethod
     def key(model: str, text: str) -> str:
